@@ -1,993 +1,1282 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SynapzForge — Custom Discord Bots</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<meta name="description" content="Bots de Discord hechos a medida: IA, moderación, economía, tickets, sorteos y hosteo 24/7. Pago único y entrega en 2 a 5 horas.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gatoxsempay.github.io/SynapzForge/">
+<meta property="og:title" content="SynapzForge — Bots de Discord a medida">
+<meta property="og:description" content="IA, moderación, economía, tickets, sorteos y hosteo 24/7. Pago único y entrega en 2 a 5 horas.">
+<meta name="theme-color" content="#3d7bff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%233d7bff'/%3E%3Cstop offset='1' stop-color='%235ce1e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M18 4 8 18h6.5l-2 10L23 14h-6.5l1.5-10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // El tema guardado se pone antes de pintar, para que no parpadee.
+  try { var t = localStorage.getItem('synapz-theme'); if (t && t !== 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  document.documentElement.classList.add('js');
+</script>
 <style>
-  /* ── TEMA OSCURO (default) ── */
-  :root {
-    --bg:        #050a14;
-    --bg2:       #080f1e;
-    --surface:   #0d1829;
-    --border:    #1a2d4d;
-    --accent:    #2f80ed;
-    --accent2:   #56ccf2;
-    --text:      #e8f0fe;
-    --muted:     #7a92b8;
-    --white:     #ffffff;
-    --green:     #27ae60;
-    --gold:      #f2c94c;
-    --purple:    #9b59b6;
-    --purple2:   #c39bd3;
-    --nav-bg:    rgba(5,10,20,0.82);
-    --hero-grid: rgba(47,128,237,.06);
-    --card-hover-shadow: rgba(47,128,237,.14);
-    --input-bg:  rgba(13,24,41,.9);
-    --noise-opacity: var(--noise-opacity);
-  }
+/* ───────── TEMAS ───────── */
+:root {
+  --bg:#07090f; --bg-2:#0a0d15; --surface:#0f131d; --surface-2:#151b28; --line:#1c2433; --line-2:#2a344b;
+  --text:#eaf0fb; --muted:#8d98ae; --faint:#5c6780;
+  --accent:#3d7bff; --accent-2:#5ce1e6; --on-accent:#fff;
+  --gold:#f5c451; --green:#3ddc97; --red:#ff5d6c; --purple:#a78bfa; --blurple:#5865f2;
+  --dot:rgba(255,255,255,.08); --shadow:0 40px 90px -30px rgba(0,0,0,.75);
+  --radius:22px; --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --bg:#f5f7fc; --bg-2:#edf1f8; --surface:#fff; --surface-2:#f3f5fa; --line:#dfe4ee; --line-2:#c9d2e2;
+  --text:#0d1424; --muted:#56627a; --faint:#8a94a8;
+  --accent:#2563eb; --accent-2:#0891b2;
+  --gold:#b7791f; --green:#15803d; --red:#dc2626; --purple:#7c3aed;
+  --dot:rgba(13,20,36,.11); --shadow:0 40px 80px -35px rgba(30,45,80,.35);
+  color-scheme: light;
+}
+html[data-theme="blue"] {
+  --bg:#020a1a; --bg-2:#041127; --surface:#061935; --surface-2:#0a2245; --line:#0f2d58; --line-2:#17407a;
+  --text:#dcebff; --muted:#86a7cf; --faint:#55759d;
+  --accent:#38bdf8; --accent-2:#a5f3fc; --on-accent:#02122a;
+  --gold:#fbbf24; --green:#34d399; --purple:#a78bfa; --dot:rgba(125,211,252,.1);
+}
+html[data-theme="red"] {
+  --bg:#0d0205; --bg-2:#140308; --surface:#1b060c; --surface-2:#240912; --line:#36101b; --line-2:#4d1727;
+  --text:#ffe8ec; --muted:#c08894; --faint:#865864;
+  --accent:#f43f5e; --accent-2:#fb923c;
+  --gold:#fbbf24; --green:#4ade80; --purple:#e879f9; --dot:rgba(251,113,133,.1);
+}
 
-  /* ── TEMA BLANCO ── */
-  [data-theme="light"] {
-    --bg:        #f0f4ff;
-    --bg2:       #e4ecff;
-    --surface:   #ffffff;
-    --border:    #c5d5f0;
-    --accent:    #1a6dd8;
-    --accent2:   #0ea5e9;
-    --text:      #0f1f3d;
-    --muted:     #4a6080;
-    --white:     #0f1f3d;
-    --green:     #16a34a;
-    --gold:      #d97706;
-    --purple:    #7c3aed;
-    --purple2:   #8b5cf6;
-    --nav-bg:    rgba(240,244,255,0.88);
-    --hero-grid: rgba(26,109,216,.07);
-    --card-hover-shadow: rgba(26,109,216,.12);
-    --input-bg:  #f8faff;
-    --noise-opacity: 0.15;
-  }
+/* ───────── BASE ───────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body {
+  font-family: 'Geist', system-ui, sans-serif; background: var(--bg); color: var(--text);
+  line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+  transition: background-color .4s, color .4s;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+main, footer { position: relative; z-index: 1; }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 8px; border: 2px solid var(--bg); }
+a { color: inherit; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 8px; }
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.display { font-family: 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; }
+.mono { font-family: 'Geist Mono', monospace; }
+.ic-svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* ── TEMA AZUL ── */
-  [data-theme="blue"] {
-    --bg:        #00091a;
-    --bg2:       #001433;
-    --surface:   #002060;
-    --border:    #003080;
-    --accent:    #38bdf8;
-    --accent2:   #7dd3fc;
-    --text:      #dbeafe;
-    --muted:     #6ba3cc;
-    --white:     #ffffff;
-    --green:     #34d399;
-    --gold:      #fbbf24;
-    --purple:    #a78bfa;
-    --purple2:   #c4b5fd;
-    --nav-bg:    rgba(0,9,26,0.88);
-    --hero-grid: rgba(56,189,248,.07);
-    --card-hover-shadow: rgba(56,189,248,.18);
-    --input-bg:  rgba(0,20,51,.9);
-    --noise-opacity: var(--noise-opacity);
-  }
+#progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 300; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)); box-shadow: 0 0 12px var(--accent);
+}
 
-  /* ── TEMA ROJO ── */
-  [data-theme="red"] {
-    --bg:        #0f0003;
-    --bg2:       #1a0005;
-    --surface:   #26000a;
-    --border:    #4a0018;
-    --accent:    #f43f5e;
-    --accent2:   #fb7185;
-    --text:      #ffe4e9;
-    --muted:     #b07080;
-    --white:     #ffffff;
-    --green:     #4ade80;
-    --gold:      #fbbf24;
-    --purple:    #e879f9;
-    --purple2:   #f0abfc;
-    --nav-bg:    rgba(15,0,3,0.88);
-    --hero-grid: rgba(244,63,94,.07);
-    --card-hover-shadow: rgba(244,63,94,.18);
-    --input-bg:  rgba(26,0,5,.9);
-    --noise-opacity: var(--noise-opacity);
-  }
+/* ───────── BOTONES ───────── */
+.btn {
+  --h: 50px; position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+  height: var(--h); padding: 0 1.4rem; border-radius: 13px; border: 1px solid transparent; cursor: pointer;
+  font: 600 .95rem/1 'Geist', sans-serif; text-decoration: none; white-space: nowrap;
+  transition: transform .25s var(--ease), box-shadow .3s, background-color .3s, border-color .3s, color .3s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn-primary {
+  color: var(--on-accent); background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #000));
+  box-shadow: 0 12px 32px -10px color-mix(in srgb, var(--accent) 80%, transparent), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.btn-primary:hover { box-shadow: 0 18px 44px -10px color-mix(in srgb, var(--accent) 95%, transparent), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-discord { color: #fff; background: var(--blurple); box-shadow: 0 12px 32px -10px rgba(88,101,242,.8), inset 0 1px 0 rgba(255,255,255,.22); }
+.btn-discord:hover { box-shadow: 0 18px 44px -10px rgba(88,101,242,.95), inset 0 1px 0 rgba(255,255,255,.22); }
+.btn-primary::after, .btn-discord::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transition: left .8s var(--ease);
+}
+.btn-primary:hover::after, .btn-discord:hover::after { left: 130%; }
+.btn-ghost { color: var(--text); background: color-mix(in srgb, var(--surface) 70%, transparent); border-color: var(--line-2); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent-2); }
+.btn-sm { --h: 40px; padding: 0 1rem; font-size: .86rem; border-radius: 11px; }
+.btn-block { width: 100%; }
+.icon-btn {
+  width: 40px; height: 40px; display: grid; place-items: center; flex: none; border-radius: 11px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); transition: border-color .2s, transform .2s;
+}
+.icon-btn:hover { border-color: var(--accent); }
 
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
+/* ───────── NAV ───────── */
+.nav {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 200;
+  width: min(1180px, 100% - 1.5rem); display: flex; align-items: center; gap: .75rem;
+  padding: .5rem .5rem .5rem 1rem; border-radius: 18px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%);
+  transition: box-shadow .3s, border-color .3s, background-color .3s;
+  animation: navIn .9s var(--ease) both;
+}
+@keyframes navIn { from { opacity: 0; transform: translate(-50%, -24px); } }
+.nav.scrolled { border-color: var(--line-2); box-shadow: 0 16px 40px -16px rgba(0,0,0,.55); }
+.logo { display: flex; align-items: center; gap: .6rem; text-decoration: none; font: 800 1.2rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; white-space: nowrap; }
+.logo svg { width: 32px; height: 32px; filter: drop-shadow(0 6px 14px color-mix(in srgb, var(--accent) 55%, transparent)); transition: transform .5s var(--ease); }
+.logo:hover svg { transform: rotate(-12deg) scale(1.08); }
+.logo b { color: var(--accent-2); font-weight: 800; }
+.nav-links { display: flex; gap: .15rem; list-style: none; margin-left: auto; }
+.nav-links a { display: block; padding: .5rem .8rem; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: .9rem; font-weight: 500; transition: color .2s, background-color .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.nav-actions { display: flex; align-items: center; gap: .5rem; margin-left: .5rem; }
+.burger { display: none; }
+.burger > span { display: block; }
+.burger > span > span { display: block; width: 16px; height: 1.6px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease); }
+.burger > span > span + span { margin-top: 5px; }
+.burger[aria-expanded="true"] > span > span:first-child { transform: translateY(3.3px) rotate(45deg); }
+.burger[aria-expanded="true"] > span > span:last-child { transform: translateY(-3.3px) rotate(-45deg); }
+.theme { position: relative; }
+#themeBtn .sw { width: 18px; height: 18px; background: conic-gradient(var(--accent) 0 50%, var(--accent-2) 0 75%, var(--bg) 0); box-shadow: inset 0 0 0 2px var(--line-2); transition: transform .6s var(--ease); }
+#themeBtn:hover .sw { transform: rotate(180deg); }
+.theme-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); min-width: 180px; padding: 6px; display: grid; gap: 2px;
+  border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface); box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top right; pointer-events: none; transition: opacity .2s, transform .25s var(--ease);
+}
+.theme-menu.open { opacity: 1; transform: none; pointer-events: auto; }
+.theme-menu button { display: flex; align-items: center; gap: .7rem; padding: .62rem .75rem; border: 0; border-radius: 9px; background: none; color: var(--text); font: 500 .9rem 'Geist', sans-serif; cursor: pointer; text-align: left; }
+.theme-menu button:hover { background: var(--surface-2); }
+.theme-menu button[aria-checked="true"] { color: var(--accent-2); }
+.theme-menu button[aria-checked="true"]::after { content: '✓'; margin-left: auto; font-weight: 700; }
+.sw { width: 18px; height: 18px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); }
+.sw-dark { background: conic-gradient(#3d7bff 0 50%, #07090f 0); }
+.sw-light { background: conic-gradient(#2563eb 0 50%, #e9eef8 0); }
+.sw-blue { background: conic-gradient(#38bdf8 0 50%, #020a1a 0); }
+.sw-red { background: conic-gradient(#f43f5e 0 50%, #0d0205 0); }
+.mnav {
+  position: fixed; top: 80px; left: .75rem; right: .75rem; z-index: 199; padding: 10px; display: grid; gap: 4px;
+  border-radius: 18px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--bg) 94%, transparent);
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(-10px) scale(.98); pointer-events: none; transition: opacity .25s, transform .3s var(--ease);
+}
+.mnav.open { opacity: 1; transform: none; pointer-events: auto; }
+.mnav a:not(.btn) { display: flex; justify-content: space-between; padding: 14px 16px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 1.05rem; }
+.mnav a:not(.btn)::after { content: '→'; color: var(--faint); }
+.mnav a:not(.btn):hover { background: var(--surface); }
+.mnav .btn { margin-top: 6px; }
 
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x: hidden;
-  }
+/* ───────── HERO ───────── */
+.hero { position: relative; padding: clamp(130px, 17vh, 175px) 0 80px; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; pointer-events: none; }
+.hero-bg::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px); background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 30%, transparent 100%);
+}
+.hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(520px circle at var(--mx, 74%) var(--my, 40%), color-mix(in srgb, var(--accent) 17%, transparent), transparent 65%),
+    radial-gradient(900px 480px at 50% -12%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%);
+}
+.trace { position: absolute; height: 1px; overflow: hidden; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
+.trace::after {
+  content: ''; position: absolute; top: -1px; left: -140px; width: 140px; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-2)); box-shadow: 0 0 12px var(--accent-2);
+  animation: run 6s linear infinite; animation-delay: var(--d, 0s);
+}
+@keyframes run { to { left: 100%; } }
+.hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.enter { animation: enter .9s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes enter { from { opacity: 0; transform: translateY(18px); filter: blur(8px); } }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .35rem .95rem .35rem .4rem; border-radius: 100px;
+  border: 1px solid var(--line-2); background: color-mix(in srgb, var(--surface) 75%, transparent); font-size: .84rem; font-weight: 500; color: var(--muted);
+}
+.live { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .6rem; border-radius: 100px; background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); font: 600 .7rem 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+.live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ping 1.8s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 currentColor; } 80%, 100% { box-shadow: 0 0 0 7px transparent; } }
+.h1 { font: 800 clamp(2.75rem, 5.6vw, 4.6rem)/.98 'Bricolage Grotesque', sans-serif; letter-spacing: -.04em; margin-top: 1.5rem; }
+.h1 .line { display: block; overflow: hidden; padding-bottom: .08em; }
+.h1 .line > span { display: inline-block; animation: rise 1s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { transform: translateY(108%); } }
+.grad {
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 30%, var(--accent) 60%, var(--accent-2) 90%); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 7s linear infinite;
+}
+@keyframes shimmer { to { background-position: -220% 0; } }
+.hero .lead { font-size: 1.12rem; max-width: 33rem; margin-top: 1.5rem; color: var(--muted); }
+.cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2.2rem; }
+.stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; margin-top: 2.8rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.stats > div { display: flex; flex-direction: column; gap: .3rem; padding: 0 1.6rem; border-left: 1px solid var(--line); }
+.stats > div:first-child { padding-left: 0; border-left: 0; }
+.stats dd { order: -1; font: 800 2.05rem/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.stats dd em { font-style: normal; color: var(--accent-2); }
+.stats dt { font: 500 .7rem 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--accent2)); border-radius: 3px; }
+/* Ventana de Discord del hero */
+.hero-visual { position: relative; animation: enter 1.2s var(--ease) .35s both; }
+.chip-float {
+  position: absolute; z-index: 3; display: flex; align-items: center; gap: .65rem; padding: .6rem .9rem .6rem .6rem;
+  border-radius: 15px; border: 1px solid var(--line-2); background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: var(--shadow);
+  font-size: .85rem; font-weight: 600; line-height: 1.25; animation: float 6s ease-in-out infinite;
+}
+.chip-float small { display: block; color: var(--muted); font-weight: 500; font-size: .74rem; }
+.chip-float .cic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.chip-float .cic svg { width: 17px; height: 17px; }
+.cf-1 { --c: var(--green); top: 64px; left: -46px; }
+.cf-2 { --c: var(--accent-2); bottom: -26px; right: 34px; animation-delay: -3s; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.dc {
+  --dbg:#313338; --dside:#2b2d31; --drail:#1e1f22; --dtx:#dbdee1; --dmu:#949ba4; --dln:#3f4147;
+  position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); height: 480px; overflow: hidden;
+  border-radius: 18px; background: var(--dbg); color: var(--dtx); font-size: 14px; line-height: 1.4;
+  border: 1px solid rgba(255,255,255,.09);
+  box-shadow: var(--shadow), 0 50px 130px -40px color-mix(in srgb, var(--accent) 60%, transparent);
+  transform: perspective(1600px) rotateY(-8deg) rotateX(4deg); transition: transform .9s var(--ease);
+}
+.hero-visual:hover .dc { transform: perspective(1600px) rotateY(0) rotateX(0); }
+.dc-rail { background: var(--drail); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 0; }
+.srv { position: relative; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #313338; font-size: 18px; flex: none; }
+.srv.on { border-radius: 15px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.srv.on::before { content: ''; position: absolute; left: -10px; width: 4px; height: 38px; border-radius: 0 4px 4px 0; background: #fff; }
+.srv.on svg { width: 22px; height: 22px; }
+.srv.add { color: #23a559; font-size: 24px; font-weight: 300; }
+.srv-sep { width: 30px; height: 2px; border-radius: 1px; background: #35363c; flex: none; }
+.dc-main { display: grid; grid-template-rows: 48px minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.dc-head { display: flex; align-items: center; gap: 8px; padding: 0 16px; white-space: nowrap; overflow: hidden; font-weight: 600; border-bottom: 1px solid #26282c; box-shadow: 0 1px 0 rgba(0,0,0,.2); }
+.dc-head .hash { color: #80848e; font-size: 22px; font-weight: 400; line-height: 1; }
+.dc-head .topic { color: var(--dmu); font-weight: 400; font-size: 13px; padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--dln); overflow: hidden; text-overflow: ellipsis; }
+.dc-head .online { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--dmu); font-size: 12px; font-weight: 500; }
+.dc-head .online i { width: 8px; height: 8px; border-radius: 50%; background: #23a559; }
+.dc-feed {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 16px 16px 10px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%); mask-image: linear-gradient(transparent, #000 18%); transition: opacity .45s;
+}
+.dc-feed.fade { opacity: 0; }
+.m { flex: none; animation: msgIn .5s var(--ease) both; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(14px); } }
+.ref { position: relative; display: flex; align-items: center; gap: 6px; margin: 0 0 4px 52px; font-size: 12.5px; color: var(--dmu); white-space: nowrap; }
+.ref::before { content: ''; position: absolute; left: -33px; top: 8px; width: 28px; height: 11px; border: 2px solid #4e5058; border-right: 0; border-bottom: 0; border-top-left-radius: 7px; }
+.ref-av { width: 16px; height: 16px; border-radius: 50%; background: var(--c); flex: none; }
+.m-row { display: flex; gap: 12px; border-radius: 6px; transition: background-color .3s; }
+.av { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; }
+.av.bot { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.av.bot svg { width: 20px; height: 20px; }
+.mb { min-width: 0; flex: 1; }
+.mh { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.mh b { font-weight: 600; }
+.mh .bn { color: var(--accent-2); }
+.app { align-self: center; padding: 1px 5px; border-radius: 4px; background: var(--blurple); color: #fff; font-size: 10px; font-weight: 700; line-height: 1.4; }
+.mh time { font-size: 11.5px; color: var(--dmu); }
+.mt { overflow-wrap: anywhere; transition: color .25s; }
+.mention { padding: 0 2px; border-radius: 3px; background: rgba(88,101,242,.3); color: #c9cdfb; font-weight: 500; }
+.cmd, .chan { padding: 0 4px; border-radius: 4px; background: rgba(88,101,242,.22); color: #c9cdfb; }
+.cmd { font: 500 12px 'Geist Mono', monospace; }
+.embed { margin-top: 6px; max-width: 390px; padding: 10px 14px 12px; border-radius: 4px; border-left: 4px solid var(--ec); background: var(--dside); }
+.et { font-weight: 700; color: #f2f3f5; margin-bottom: 3px; }
+.ed { font-size: 13.5px; }
+.ef { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 8px; }
+.ef span { display: block; font-size: 12px; font-weight: 700; color: #f2f3f5; }
+.ef b { font-weight: 400; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.dbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.dbtn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 14px; border-radius: 8px; background: #4e5058; color: #fff; font-size: 13.5px; font-weight: 500; }
+.dbtn b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dbtn.ok { background: #248046; }
+.dbtn.red { background: #da373c; }
+.xp { height: 8px; max-width: 260px; margin-top: 8px; border-radius: 99px; background: #1e1f22; overflow: hidden; }
+.xp i { display: block; height: 100%; width: 84%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.3s var(--ease); }
+.role { padding: 0 4px; border-radius: 3px; background: rgba(245,196,81,.15); color: #f5c451; font-weight: 600; }
+.removed { color: var(--dmu); font-style: italic; font-size: 13px; }
+.m.zap .m-row { background: rgba(242,63,67,.12); animation: shake .45s; }
+.m.zap .mt { color: #f23f43; text-decoration: line-through; }
+@keyframes shake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.dc-compose { position: relative; margin: 0 16px 24px; }
+.dc-box { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 14px; border-radius: 8px; background: #383a40; }
+.dc-box .plus { width: 24px; height: 24px; flex: none; border-radius: 50%; display: grid; place-items: center; background: #b5bac1; color: #383a40; font-size: 18px; font-weight: 700; line-height: 1; }
+.dc-input { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.dc-input:empty::before { content: attr(data-ph); color: #6d6f78; }
+.dc-input:not(:empty)::after { content: ''; display: inline-block; width: 1.5px; height: 17px; margin-left: 1px; vertical-align: -3px; background: var(--dtx); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.dc-typing { position: absolute; left: 4px; bottom: -20px; display: flex; align-items: center; gap: 6px; font-size: 12px; opacity: 0; transition: opacity .25s; }
+.dc-typing.on { opacity: 1; }
+.tdots { display: inline-flex; gap: 3px; }
+.tdots i { width: 6px; height: 6px; border-radius: 50%; background: var(--dtx); animation: tdot 1.2s infinite; }
+.tdots i:nth-child(2) { animation-delay: .15s; }
+.tdots i:nth-child(3) { animation-delay: .3s; }
+@keyframes tdot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-2px); } }
+.dc-ac {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); padding: 6px; border-radius: 8px; border: 1px solid #1e1f22; background: #2b2d31;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .2s, transform .25s var(--ease);
+}
+.dc-ac.open { opacity: 1; transform: none; }
+.ac-h { padding: 4px 8px 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--dmu); }
+.ac-i { display: flex; align-items: baseline; gap: 10px; padding: 7px 8px; border-radius: 5px; font-size: 13.5px; }
+.ac-i b { font-weight: 600; color: #f2f3f5; }
+.ac-i span { color: var(--dmu); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ac-i.on { background: #404249; }
 
-  body::before {
-    content:''; position:fixed; inset:0; z-index:0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none; opacity: var(--noise-opacity);
-  }
+/* ───────── TIRA DE MÓDULOS ───────── */
+.marquee {
+  position: relative; overflow: hidden; padding: 20px 0; border-block: 1px solid var(--line); background: var(--bg-2);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track { display: flex; width: max-content; animation: marq 40s linear infinite; font: 500 1rem 'Geist Mono', monospace; color: var(--muted); }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { display: inline-flex; align-items: center; padding-right: 2.4rem; white-space: nowrap; }
+.marquee-track span::after { content: '✦'; margin-left: 2.4rem; color: var(--accent); }
+.marquee-track b { color: var(--accent-2); font-weight: 500; }
+@keyframes marq { to { transform: translateX(-50%); } }
 
-  section, nav, footer { position: relative; z-index: 1; }
+/* ───────── SECCIONES ───────── */
+.sec { position: relative; padding: 120px 0; }
+.sec.alt { background: var(--bg-2); }
+.sec.alt::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--line-2), transparent); }
+.sec-head { margin-bottom: 3.4rem; max-width: 640px; }
+.sec-head.center { margin-inline: auto; text-align: center; }
+.kicker { display: inline-flex; align-items: center; gap: .65rem; font: 500 .78rem 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); }
+.kicker::before { content: ''; width: 24px; height: 1px; background: currentColor; }
+.sec-head.center .kicker::after { content: ''; width: 24px; height: 1px; background: currentColor; }
+.h2 { font: 800 clamp(2.1rem, 4.4vw, 3.5rem)/1.02 'Bricolage Grotesque', sans-serif; letter-spacing: -.035em; margin-top: 1rem; }
+.sec-head .lead { color: var(--muted); font-size: 1.06rem; margin-top: 1rem; }
+.hl { color: var(--accent-2); font-weight: 600; }
 
-  /* NAV */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 1rem 5%;
-    background: var(--nav-bg);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(47,128,237,.15);
-    transition: all .3s;
-  }
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800; font-size: 1.4rem; color: var(--white);
-    letter-spacing: -0.5px;
-    display: flex; align-items: center; gap: .5rem;
-    text-decoration: none;
-  }
-  .nav-logo-icon {
-    width: 32px; height: 32px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: .9rem;
-  }
-  .nav-logo span { color: var(--accent2); }
-  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
-  .nav-links a {
-    color: var(--muted); text-decoration: none;
-    font-size: .88rem; font-weight: 500;
-    transition: color .2s; position: relative;
-  }
-  .nav-links a::after {
-    content:''; position:absolute; bottom:-4px; left:0; right:0; height:1px;
-    background: var(--accent2); transform: scaleX(0); transition: transform .2s;
-  }
-  .nav-links a:hover { color: var(--white); }
-  .nav-links a:hover::after { transform: scaleX(1); }
-  .nav-server {
-    display: flex; align-items: center; gap: .5rem;
-    background: rgba(88,101,242,.15);
-    border: 1px solid rgba(88,101,242,.35);
-    color: #a5b4fc; padding: .45rem 1rem;
-    border-radius: 6px; text-decoration: none;
-    font-weight: 700; font-size: .82rem;
-    transition: all .2s;
-  }
-  .nav-server:hover { background: rgba(88,101,242,.3); transform: translateY(-1px); }
-  .nav-cta {
-    background: linear-gradient(135deg, var(--accent), #1a6dd8);
-    color: #fff; padding: .5rem 1.3rem; border-radius: 6px;
-    text-decoration: none; font-weight: 700; font-size: .88rem;
-    transition: all .2s; box-shadow: 0 0 20px rgba(47,128,237,.3);
-  }
-  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 0 32px rgba(47,128,237,.55); }
-  .nav-right { display: flex; align-items: center; gap: .7rem; }
+.js .rv { opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); transition-delay: var(--rd, 0s); }
+.js .rv.in { opacity: 1; transform: none; filter: none; }
 
-  /* HERO */
-  #hero {
-    min-height: 100vh;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 8rem 5% 5rem;
-    position: relative; overflow: hidden;
-  }
-  #hero::after {
-    content:''; position:absolute; inset:0; z-index:0;
-    background-image:
-      linear-gradient(rgba(47,128,237,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(47,128,237,.06) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 30%, transparent 100%);
-  }
-  .hero-glow {
-    position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
-    width: 700px; height: 700px;
-    background: radial-gradient(circle, rgba(47,128,237,.16) 0%, transparent 70%);
-    pointer-events: none; z-index: 0;
-    animation: pulseGlow 6s ease-in-out infinite;
-  }
-  .hero-glow-2 {
-    position: absolute; top: 35%; left: 15%;
-    width: 300px; height: 300px;
-    background: radial-gradient(circle, rgba(86,204,242,.07) 0%, transparent 70%);
-    pointer-events: none; z-index: 0;
-    animation: pulseGlow 9s ease-in-out infinite reverse;
-  }
-  @keyframes pulseGlow {
-    0%,100% { opacity:.6; transform:translateX(-50%) scale(1); }
-    50% { opacity:1; transform:translateX(-50%) scale(1.12); }
-  }
-  .hero-badge {
-    position: relative; z-index: 1;
-    display: inline-flex; align-items: center; gap: .5rem;
-    background: rgba(47,128,237,.1); border: 1px solid rgba(47,128,237,.3);
-    padding: .4rem 1.1rem; border-radius: 100px;
-    font-size: .76rem; font-weight: 700; color: var(--accent2);
-    text-transform: uppercase; letter-spacing: 2px;
-    margin-bottom: 2rem; backdrop-filter: blur(8px);
-    animation: fadeDown .7s ease both;
-  }
-  .hero-badge::before {
-    content:''; width:7px; height:7px; background: var(--accent2);
-    border-radius: 50%; animation: blink 1.5s infinite;
-    box-shadow: 0 0 6px var(--accent2);
-  }
-  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.1} }
-  .hero-title {
-    position: relative; z-index: 1;
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(2.8rem, 6vw, 5.5rem);
-    font-weight: 800; line-height: 1.05; color: var(--white);
-    animation: fadeDown .7s .1s ease both; letter-spacing: -1px;
-  }
-  .hero-title .grad {
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  }
-  .hero-sub {
-    position: relative; z-index: 1;
-    margin: 1.6rem auto 0; max-width: 580px;
-    font-size: 1.1rem; color: var(--muted); line-height: 1.75;
-    animation: fadeDown .7s .2s ease both;
-  }
-  .hero-btns {
-    position: relative; z-index: 1;
-    display: flex; gap: 1rem; margin-top: 2.5rem;
-    flex-wrap: wrap; justify-content: center;
-    animation: fadeDown .7s .3s ease both;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #1a6dd8);
-    color: #fff; font-weight: 700; font-size: 1rem;
-    padding: .9rem 2.4rem; border-radius: 8px;
-    text-decoration: none; border: none; cursor: pointer;
-    box-shadow: 0 0 30px rgba(47,128,237,.45);
-    transition: transform .2s, box-shadow .2s;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(47,128,237,.65); }
-  .btn-discord-hero {
-    display: flex; align-items: center; gap: .55rem;
-    background: rgba(88,101,242,.15);
-    border: 1px solid rgba(88,101,242,.4);
-    color: #a5b4fc; font-weight: 700; font-size: 1rem;
-    padding: .9rem 2rem; border-radius: 8px;
-    text-decoration: none; cursor: pointer;
-    transition: all .2s; backdrop-filter: blur(8px);
-  }
-  .btn-discord-hero:hover { background: rgba(88,101,242,.3); transform: translateY(-2px); border-color: rgba(88,101,242,.7); }
-  .btn-secondary {
-    background: rgba(255,255,255,.04); color: var(--text);
-    font-weight: 600; font-size: 1rem;
-    padding: .9rem 2rem; border-radius: 8px;
-    text-decoration: none; border: 1px solid var(--border);
-    cursor: pointer; transition: all .2s; backdrop-filter: blur(8px);
-  }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent2); background: rgba(47,128,237,.07); }
-  .hero-stats {
-    position: relative; z-index: 1;
-    display: flex; gap: 0; margin-top: 4rem;
-    animation: fadeDown .7s .4s ease both;
-    border: 1px solid var(--border); border-radius: 14px;
-    background: var(--surface); backdrop-filter: blur(12px);
-    overflow: hidden;
-  }
-  .stat { text-align: center; padding: 1.2rem 2.5rem; border-right: 1px solid var(--border); }
-  .stat:last-child { border-right: none; }
-  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--white); }
-  .stat-num span { color: var(--accent2); }
-  .stat-label { font-size: .72rem; color: var(--muted); margin-top: .2rem; text-transform: uppercase; letter-spacing: 1.5px; }
-  @keyframes fadeDown {
-    from { opacity:0; transform: translateY(-18px); }
-    to   { opacity:1; transform: translateY(0); }
-  }
+/* Luz que sigue al cursor en tarjetas */
+.spot { position: relative; isolation: isolate; }
+.spot::before, .spot::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s; }
+.spot::before { z-index: -1; background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 45%); }
+.spot::after {
+  padding: 1px; background: radial-gradient(260px circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--accent-2) 75%, transparent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.spot:hover::before, .spot:hover::after { opacity: 1; }
 
-  /* SECTIONS */
-  section { padding: 6rem 5%; }
-  .section-label { font-size: .72rem; font-weight: 700; color: var(--accent2); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 1rem; }
-  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; color: var(--white); line-height: 1.2; }
-  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.75; margin-top: .8rem; max-width: 540px; }
-  .section-head { margin-bottom: 3.5rem; }
+/* ───────── SISTEMAS (BENTO) ───────── */
+.bento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "ia ia mod" "eco tic mod" "gam int int"; gap: 16px; }
+.tile { display: flex; flex-direction: column; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; transition: border-color .3s, transform .5s var(--ease); }
+.tile:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.t-ia { grid-area: ia; } .t-mod { grid-area: mod; } .t-eco { grid-area: eco; } .t-tic { grid-area: tic; } .t-gam { grid-area: gam; } .t-int { grid-area: int; }
+.tile-ui { flex: 1; display: flex; align-items: center; margin-bottom: 1.5rem; min-height: 150px; }
+.tile-title { display: flex; align-items: center; gap: .7rem; }
+.tile-title .ti { width: 36px; height: 36px; flex: none; border-radius: 11px; display: grid; place-items: center; color: var(--accent-2); background: color-mix(in srgb, var(--accent) 13%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+.tile h3 { font: 700 1.3rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.tile p { color: var(--muted); font-size: .94rem; margin-top: .55rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
+.tag { padding: .22rem .6rem; border-radius: 7px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--muted); font: 500 .72rem 'Geist Mono', monospace; }
 
-  /* SHOWCASE */
-  #showcase { background: var(--bg2); }
-  .showcase-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.4rem; }
-  .bot-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; padding: 1.8rem;
-    transition: transform .25s, border-color .25s, box-shadow .25s;
-    position: relative; overflow: hidden;
-  }
-  .bot-card::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:2px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    opacity: 0; transition: opacity .3s;
-  }
-  .bot-card:hover { transform: translateY(-5px); border-color: rgba(47,128,237,.5); box-shadow: 0 16px 48px var(--card-hover-shadow); }
-  .bot-card:hover::before { opacity: 1; }
-  .bot-icon {
-    width: 50px; height: 50px; border-radius: 13px;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; margin-bottom: 1.2rem;
-    box-shadow: 0 4px 16px rgba(47,128,237,.3);
-  }
-  .bot-name { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: .5rem; }
-  .bot-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; }
-  .bot-tags { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: 1rem; }
-  .tag { font-size: .7rem; font-weight: 700; padding: .22rem .7rem; border-radius: 100px; background: rgba(47,128,237,.1); color: var(--accent2); border: 1px solid rgba(47,128,237,.22); letter-spacing: .5px; }
+.ui-chat { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.bub { max-width: 80%; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line); font-size: .92rem; line-height: 1.45; transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.bub small { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; font-size: .72rem; font-weight: 600; color: var(--muted); }
+.bub small i { padding: 0 4px; border-radius: 4px; background: var(--blurple); color: #fff; font: 700 .6rem 'Geist', sans-serif; font-style: normal; }
+.bub.u { align-self: flex-end; border-bottom-right-radius: 5px; background: color-mix(in srgb, var(--accent) 15%, var(--surface)); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.bub.b { align-self: flex-start; border-bottom-left-radius: 5px; background: var(--surface-2); }
+.js .tile .bub { opacity: 0; transform: translateY(10px) scale(.97); }
+.js .tile.in .bub { opacity: 1; transform: none; }
+.js .tile.in .bub:nth-child(2) { transition-delay: .7s; }
+.js .tile.in .bub:nth-child(3) { transition-delay: 1.4s; }
 
-  /* EXTRAS */
-  #extras { background: var(--bg); position: relative; overflow: hidden; }
-  #extras::before {
-    content:''; position:absolute; top:-200px; right:-200px;
-    width:500px; height:500px;
-    background: radial-gradient(circle, rgba(155,89,182,.1) 0%, transparent 65%);
-    pointer-events:none;
-  }
-  #extras::after {
-    content:''; position:absolute; bottom:-150px; left:-100px;
-    width:400px; height:400px;
-    background: radial-gradient(circle, rgba(242,201,76,.06) 0%, transparent 65%);
-    pointer-events:none;
-  }
-  .extras-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 1.5rem; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1;
-  }
-  .extra-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 18px; padding: 2rem;
-    position: relative; overflow: hidden;
-    transition: transform .3s, box-shadow .3s, border-color .3s;
-  }
-  .extra-card:hover { transform: translateY(-6px); }
-  .extra-card.gold-card { border-color: rgba(242,201,76,.22); }
-  .extra-card.gold-card:hover { border-color: rgba(242,201,76,.5); box-shadow: 0 20px 60px rgba(242,201,76,.1); }
-  .extra-card.purple-card { border-color: rgba(155,89,182,.22); }
-  .extra-card.purple-card:hover { border-color: rgba(155,89,182,.5); box-shadow: 0 20px 60px rgba(155,89,182,.1); }
-  .extra-card.blue-card { border-color: rgba(47,128,237,.22); }
-  .extra-card.blue-card:hover { border-color: rgba(47,128,237,.5); box-shadow: 0 20px 60px rgba(47,128,237,.1); }
-  .extra-shine { position:absolute; top:0; left:0; right:0; height:1px; }
-  .gold-shine { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-  .purple-shine { background: linear-gradient(90deg, transparent, var(--purple2), transparent); }
-  .blue-shine { background: linear-gradient(90deg, transparent, var(--accent2), transparent); }
-  .extra-icon {
-    width: 52px; height: 52px; border-radius: 14px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.5rem; margin-bottom: 1.4rem;
-  }
-  .extra-icon.gold-icon { background: rgba(242,201,76,.12); border: 1px solid rgba(242,201,76,.28); }
-  .extra-icon.purple-icon { background: rgba(155,89,182,.12); border: 1px solid rgba(155,89,182,.28); }
-  .extra-icon.blue-icon { background: rgba(47,128,237,.12); border: 1px solid rgba(47,128,237,.28); }
-  .extra-badge {
-    display: inline-flex; align-items: center; gap: .3rem;
-    font-size: .65rem; font-weight: 800; padding: .2rem .65rem;
-    border-radius: 100px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 1rem;
-  }
-  .badge-gold { background: rgba(242,201,76,.1); color: var(--gold); border: 1px solid rgba(242,201,76,.28); }
-  .badge-purple { background: rgba(155,89,182,.1); color: var(--purple2); border: 1px solid rgba(155,89,182,.28); }
-  .badge-blue { background: rgba(47,128,237,.1); color: var(--accent2); border: 1px solid rgba(47,128,237,.28); }
-  .extra-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 800; color: var(--white); margin-bottom: .6rem; }
-  .extra-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.4rem; }
-  .extra-features { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
-  .extra-features li { font-size: .85rem; color: var(--muted); display: flex; align-items: flex-start; gap: .6rem; }
-  .bullet {
-    flex-shrink: 0; margin-top: .12rem;
-    width: 16px; height: 16px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: .6rem; font-weight: 800;
-  }
-  .bullet-gold { background: rgba(242,201,76,.15); color: var(--gold); }
-  .bullet-purple { background: rgba(155,89,182,.15); color: var(--purple2); }
-  .bullet-blue { background: rgba(47,128,237,.15); color: var(--accent2); }
-  .extra-footer { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
-  .extra-footer-note { font-size: .78rem; color: var(--muted); }
-  .extra-footer-link { font-size: .82rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; gap: .3rem; transition: gap .2s; }
-  .extra-footer-link:hover { gap: .6rem; }
-  .link-gold { color: var(--gold); }
-  .link-purple { color: var(--purple2); }
-  .link-blue { color: var(--accent2); }
-  .live-pill {
-    position: absolute; top: 1.2rem; right: 1.2rem;
-    display: flex; align-items: center; gap: .4rem;
-    background: rgba(242,201,76,.1); border: 1px solid rgba(242,201,76,.32);
-    border-radius: 100px; padding: .25rem .7rem;
-    font-size: .65rem; font-weight: 800; color: var(--gold);
-    text-transform: uppercase; letter-spacing: 1px;
-  }
-  .live-dot { width:6px; height:6px; border-radius:50%; background:var(--gold); animation:blink 1.2s infinite; box-shadow:0 0 6px var(--gold); }
+.ui-log {
+  position: relative; width: 100%; height: 100%; min-height: 250px; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2);
+  font: .78rem 'Geist Mono', monospace; -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent);
+}
+.t-mod .tile-ui { align-items: stretch; }
+.ui-log ul { list-style: none; animation: logup 18s linear infinite; }
+.ui-log li { display: grid; grid-template-columns: 42px 1fr; gap: 8px; padding: 10px 14px; border-bottom: 1px dashed var(--line); color: var(--muted); }
+.ui-log time { color: var(--faint); }
+.ui-log b { color: var(--text); font-weight: 500; }
+@keyframes logup { to { transform: translateY(-50%); } }
 
-  /* PRICING */
-  #pricing { background: var(--bg2); }
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; max-width: 960px; margin: 0 auto; }
-  .plan-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 18px; padding: 2.2rem;
-    position: relative; overflow: hidden;
-    transition: transform .25s, box-shadow .25s;
-  }
-  .plan-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
-  .plan-card.featured { border-color: var(--accent); box-shadow: 0 0 50px rgba(47,128,237,.18); }
-  .plan-card.featured::after {
-    content: '★ RECOMENDADO'; position: absolute; top: 1.4rem; right: -2.5rem;
-    background: linear-gradient(135deg,var(--accent),#1a6dd8); color: #fff;
-    font-size: .62rem; font-weight: 800; letter-spacing: 1.2px;
-    padding: .3rem 3rem; transform: rotate(45deg);
-  }
-  .plan-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: .5rem; }
-  .plan-name { font-family: 'Syne', sans-serif; font-size: .95rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 1.2rem; display: flex; align-items: center; }
-  .plan-price { font-family: 'Syne', sans-serif; font-size: 3.2rem; font-weight: 800; color: var(--white); line-height: 1; }
-  .plan-price sup { font-size: 1.2rem; vertical-align: super; color: var(--muted); }
-  .plan-price sub { font-size: .9rem; color: var(--muted); font-weight: 400; }
-  .plan-mxn { font-size: .85rem; color: var(--muted); margin-top: .3rem; margin-bottom: 1.5rem; }
-  .plan-divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
-  .plan-features { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
-  .plan-features li { font-size: .88rem; color: var(--muted); display: flex; align-items: flex-start; gap: .6rem; }
-  .plan-features li::before { content: '✓'; color: var(--accent2); font-weight: 800; flex-shrink: 0; margin-top: .05rem; }
-  .plan-btn {
-    display: block; width: 100%; margin-top: 1.8rem;
-    padding: .85rem; border-radius: 10px; text-align: center;
-    font-weight: 700; font-size: .95rem; text-decoration: none;
-    cursor: pointer; border: none; transition: all .2s;
-  }
-  .plan-btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .plan-btn-outline:hover { border-color: var(--accent); color: var(--accent2); background: rgba(47,128,237,.06); }
-  .plan-btn-fill { background: linear-gradient(135deg, var(--accent), #1a6dd8); color: #fff; box-shadow: 0 0 24px rgba(47,128,237,.35); }
-  .plan-btn-fill:hover { box-shadow: 0 0 40px rgba(47,128,237,.6); transform: translateY(-1px); }
+.ui-eco { width: 100%; display: grid; gap: 10px; }
+.bal { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); }
+.bal small { display: block; font: 500 .68rem 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.bal strong { font: 800 1.6rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.plus-chip { padding: .22rem .5rem; border-radius: 7px; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); font: 500 .74rem 'Geist Mono', monospace; animation: plusup 3.2s var(--ease) infinite; }
+@keyframes plusup { 0% { opacity: 0; transform: translateY(8px); } 20%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+.coin { display: inline-block; width: .8em; height: .8em; margin-right: .3em; vertical-align: -.05em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe8a3, #f5c451 45%, #b7791f); box-shadow: inset 0 0 0 .08em rgba(0,0,0,.15); }
+.coin.sm { margin: 0 0 0 .15em; }
+.shop { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .86rem; }
+.shop .p { margin-left: auto; color: var(--gold); font: 500 .78rem 'Geist Mono', monospace; }
+.shop .buy { padding: .3rem .65rem; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: .74rem; font-weight: 600; }
 
-  /* PAGO */
-  #pago { background: var(--bg); }
+.ui-tk { width: 100%; display: grid; gap: 8px; }
+.tk-open { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 12px; background: var(--blurple); color: #fff; font-weight: 600; font-size: .9rem; }
+.tk-open::after { content: ''; position: absolute; top: 0; bottom: 0; left: -50%; width: 35%; transform: skewX(-20deg); background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); animation: sweep 3.5s var(--ease) infinite; }
+@keyframes sweep { 0%, 40% { left: -50%; } 100% { left: 140%; } }
+.tk-row { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font: .78rem 'Geist Mono', monospace; }
+.tk-row i { width: 8px; height: 8px; border-radius: 50%; color: var(--green); background: currentColor; animation: ping 2s infinite; }
+.tk-row.closed i { color: var(--faint); animation: none; }
+.tk-row span { margin-left: auto; }
 
-  /* CONTACTO */
-  #contacto { background: var(--bg2); }
+.ui-rank { width: 100%; display: grid; gap: 10px; }
+.rank-card { display: flex; align-items: center; gap: 13px; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); }
+.rank-av { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: linear-gradient(135deg, #f59e0b, #ef4444); box-shadow: 0 0 0 3px var(--bg-2), 0 0 0 5px var(--accent); }
+.rank-info { flex: 1; min-width: 0; }
+.rank-top { display: flex; justify-content: space-between; font-size: .88rem; font-weight: 600; }
+.rank-top span { color: var(--accent-2); font: 500 .78rem 'Geist Mono', monospace; }
+.bar { height: 8px; margin-top: 7px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 84%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 1.8s var(--ease) .3s; }
+.js .tile:not(.in) .bar i { width: 0; }
+.rank-xp { margin-top: 5px; color: var(--muted); font: .72rem 'Geist Mono', monospace; }
+.lb { display: flex; gap: 6px; }
+.lb span { flex: 1; padding: 7px 4px; border-radius: 10px; border: 1px solid var(--line); text-align: center; font-size: .8rem; color: var(--muted); }
+.lb b { color: var(--text); }
 
-  .contact-wrap { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.ui-int { position: relative; width: 100%; height: 170px; }
+.int-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.int-lines path { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, var(--line-2)); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 4 6; animation: dash 1.1s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -10; } }
+.node { position: absolute; transform: translate(-50%, -50%); padding: .42rem .75rem; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface-2); font: 500 .76rem 'Geist Mono', monospace; white-space: nowrap; }
+.node.core { padding: .65rem 1rem; border-color: transparent; color: var(--on-accent); font: 700 .85rem 'Geist', sans-serif; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000)); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent), 0 10px 30px -8px var(--accent); animation: corePulse 2.4s ease-in-out infinite; }
+@keyframes corePulse { 50% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 6%, transparent), 0 10px 30px -8px var(--accent); } }
 
-  /* Server card — método principal */
-  .server-card {
-    background: linear-gradient(135deg, rgba(88,101,242,.12), rgba(47,128,237,.08));
-    border: 1px solid rgba(88,101,242,.4);
-    border-radius: 16px; padding: 1.6rem;
-    margin-top: 1.4rem;
-    position: relative; overflow: hidden;
-    transition: all .25s;
-  }
-  .server-card::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:2px;
-    background: linear-gradient(90deg, #5865f2, #a5b4fc, #56ccf2);
-  }
-  .server-card:hover { border-color: rgba(88,101,242,.7); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(88,101,242,.18); }
-  .server-card-label {
-    font-size: .65rem; font-weight: 800; text-transform: uppercase;
-    letter-spacing: 2px; color: #a5b4fc; margin-bottom: .8rem;
-    display: flex; align-items: center; gap: .4rem;
-  }
-  .server-card-label::before { content:'⭐'; }
-  .server-card-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--white); margin-bottom: .4rem; }
-  .server-card-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.1rem; }
-  .server-card-features { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.2rem; }
-  .server-card-features span { font-size: .8rem; color: #a5b4fc; display: flex; align-items: center; gap: .5rem; }
-  .server-card-features span::before { content:'✓'; color: #5865f2; font-weight: 800; }
-  .btn-join-server {
-    display: flex; align-items: center; justify-content: center; gap: .6rem;
-    width: 100%; padding: .85rem;
-    background: linear-gradient(135deg, #5865f2, #4752c4);
-    color: #fff; border-radius: 10px; text-decoration: none;
-    font-weight: 800; font-size: .95rem;
-    box-shadow: 0 0 24px rgba(88,101,242,.4);
-    transition: all .2s;
-  }
-  .btn-join-server:hover { box-shadow: 0 0 40px rgba(88,101,242,.65); transform: translateY(-1px); }
+/* ───────── PORTAFOLIO ───────── */
+.folio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "main main plaza" "tsb yur sku" "sg cta cta"; gap: 16px; }
+.work { position: relative; display: flex; flex-direction: column; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); overflow: hidden; transition: border-color .3s, transform .5s var(--ease); }
+.work:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.w-main { grid-area: main; background: radial-gradient(620px 320px at 100% 0%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 70%), var(--surface); }
+.w-plaza { grid-area: plaza; } .w-tsb { grid-area: tsb; } .w-yur { grid-area: yur; } .w-sku { grid-area: sku; } .w-sg { grid-area: sg; }
+.w-top { display: flex; align-items: center; gap: 14px; }
+.w-av { width: 52px; height: 52px; flex: none; border-radius: 16px; display: grid; place-items: center; color: #fff; font: 800 .95rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; background: linear-gradient(135deg, var(--a), var(--b)); box-shadow: 0 12px 28px -12px var(--a); transition: transform .6s var(--ease); }
+.work:hover .w-av { transform: rotate(-8deg) scale(1.06); }
+.w-main .w-av { width: 66px; height: 66px; border-radius: 20px; font-size: 1.15rem; }
+.work h3 { font: 800 1.3rem/1.15 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.w-main h3 { font-size: 1.85rem; }
+.w-lang { display: block; margin-top: 3px; color: var(--muted); font: 500 .74rem 'Geist Mono', monospace; }
+.w-flag { margin-left: auto; align-self: flex-start; padding: .28rem .65rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); font: 600 .64rem 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.work > p { margin-top: 1rem; color: var(--muted); font-size: .94rem; }
+.w-stats { display: flex; margin-top: 1.4rem; padding: 14px 0; border-block: 1px dashed var(--line-2); }
+.w-stats > div { flex: 1; padding: 0 16px; border-left: 1px solid var(--line); }
+.w-stats > div:first-child { padding-left: 0; border-left: 0; }
+.w-stats b { display: block; font: 800 1.9rem/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.w-stats b em { font-style: normal; color: var(--accent-2); }
+.w-stats small { display: block; margin-top: 5px; color: var(--muted); font: 500 .66rem 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.w-mods { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.2rem; }
+.w-mods span { padding: .3rem .65rem; border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--muted); font-size: .8rem; transition: color .2s, border-color .2s, transform .3s var(--ease); }
+.w-mods span:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
+.w-mods .more { color: var(--accent-2); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.w-cmds { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: 1rem; }
+.w-cmds code { padding: .22rem .5rem; border-radius: 7px; background: color-mix(in srgb, var(--blurple) 15%, transparent); color: color-mix(in srgb, var(--blurple) 50%, var(--text)); font: 500 .75rem 'Geist Mono', monospace; }
+.w-meta { margin-top: auto; padding-top: 1.1rem; display: flex; flex-wrap: wrap; gap: .3rem .9rem; color: var(--faint); font: 500 .72rem 'Geist Mono', monospace; }
+.term { margin-bottom: 1.3rem; overflow: hidden; border-radius: 14px; border: 1px solid rgba(255,255,255,.08); background: #0b0f17; color: #c9d4e8; font: .76rem/1.75 'Geist Mono', monospace; }
+.term-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.term-bar i:nth-child(2) { background: #febc2e; } .term-bar i:nth-child(3) { background: #28c840; }
+.term-bar span { margin-left: auto; color: #6b7a90; font-size: .7rem; }
+.term-body { padding: 12px 14px; }
+.term-body div { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.term-body .c { color: #7dd3fc; }
+.term-body span + span { color: #6b7a90; overflow: hidden; text-overflow: ellipsis; }
+.term-body .ok { color: #3ddc97; }
+.js .term-body div { opacity: 0; transform: translateX(-8px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.js .in .term-body div { opacity: 1; transform: none; }
+.js .in .term-body div:nth-child(2) { transition-delay: .25s; }
+.js .in .term-body div:nth-child(3) { transition-delay: .5s; }
+.js .in .term-body div:nth-child(4) { transition-delay: .75s; }
+.w-cta { grid-area: cta; justify-content: center; align-items: flex-start; border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, var(--line)); background: radial-gradient(500px 260px at 0% 100%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), var(--surface); }
+.w-cta:hover { border-color: var(--accent); }
+.w-cta h3 { font-size: 1.7rem; }
+.w-cta > p { max-width: 42ch; }
+.w-cta .cta-row { margin-top: 1.4rem; }
+.w-cta .plus-big { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); font: 800 9rem/1 'Bricolage Grotesque', sans-serif; color: color-mix(in srgb, var(--accent) 12%, transparent); pointer-events: none; transition: transform .8s var(--ease); }
+.w-cta:hover .plus-big { transform: translateY(-50%) rotate(90deg); }
 
-  .contact-dm-link {
-    display: inline-flex; align-items: center; gap: .5rem;
-    margin-top: 1rem; color: var(--muted); font-size: .82rem;
-    text-decoration: none; transition: color .2s;
-  }
-  .contact-dm-link:hover { color: var(--accent2); }
+/* ───────── EXTRAS ───────── */
+.extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.xcard {
+  --c: var(--gold); position: relative; display: flex; flex-direction: column; padding: 26px; overflow: hidden; border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--c) 24%, var(--line)); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 7%, var(--surface)), var(--surface) 45%);
+  transition: transform .5s var(--ease), border-color .3s, box-shadow .5s;
+}
+.xcard:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 30px 70px -30px color-mix(in srgb, var(--c) 50%, transparent); }
+.xcard > .shine { position: absolute; top: 0; left: 10%; right: 10%; height: 1px; background: linear-gradient(90deg, transparent, var(--c), transparent); }
+.x-purple { --c: var(--purple); }
+.x-blue { --c: var(--accent-2); }
+.x-ui { position: relative; height: 128px; margin-bottom: 22px; overflow: hidden; display: grid; place-items: center; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); }
+.x-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent); color: var(--c); font: 600 .68rem 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+.xcard h3 { margin: .9rem 0 .5rem; font: 800 1.45rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.xcard > p { color: var(--muted); font-size: .94rem; }
+.checks { list-style: none; display: grid; gap: .6rem; margin: 1.3rem 0 1.6rem; }
+.checks li { display: flex; gap: .65rem; font-size: .92rem; color: var(--muted); }
+.checks li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border-radius: 6px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); font-size: .68rem; font-weight: 800; }
+.x-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.x-price { color: var(--c); font-weight: 700; font-size: .92rem; }
+.x-note { color: var(--muted); font-size: .86rem; }
+.x-link { display: inline-flex; align-items: center; gap: .35rem; color: var(--c); font-weight: 600; font-size: .9rem; text-decoration: none; transition: gap .25s var(--ease); }
+.x-link:hover { gap: .75rem; }
+.pill-live { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .55rem; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent); background: color-mix(in srgb, var(--gold) 12%, transparent); color: var(--gold); font: 600 .62rem 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+.pill-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ping 1.6s infinite; }
+.gw { position: relative; z-index: 1; text-align: center; }
+.gw small { display: block; color: var(--muted); font: 500 .68rem 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.gw strong { display: block; font: 800 2.1rem/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gw span { font-size: .82rem; color: var(--muted); }
+.gw span b { color: var(--gold); font-variant-numeric: tabular-nums; }
+.confetti i { position: absolute; top: -12px; width: 6px; height: 10px; border-radius: 2px; background: var(--k); opacity: .8; animation: fall var(--t, 4s) linear infinite; animation-delay: var(--dl, 0s); }
+@keyframes fall { to { transform: translateY(160px) rotate(540deg); } }
+.durs { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); width: calc(100% - 28px); padding: 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.dur-ind { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 4); border-radius: 9px; background: color-mix(in srgb, var(--purple) 24%, transparent); border: 1px solid color-mix(in srgb, var(--purple) 45%, transparent); transform: translateX(calc(var(--i, 1) * 100%)); transition: transform .6s var(--ease); }
+.durs span:not(.dur-ind) { position: relative; z-index: 1; padding: .5rem .2rem; text-align: center; font-size: .78rem; font-weight: 600; color: var(--muted); transition: color .4s; white-space: nowrap; }
+.durs span.on { color: var(--text); }
+.x-ui .sub { position: absolute; bottom: 12px; left: 0; right: 0; text-align: center; color: var(--muted); font: .72rem 'Geist Mono', monospace; }
+.ecg { position: absolute; inset: 18px 0 30px; width: 100%; height: calc(100% - 48px); }
+.ecg path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ecg .base { stroke: var(--line-2); }
+.ecg .beat { stroke: var(--accent-2); stroke-dasharray: 140 700; animation: ecg 2.6s linear infinite; filter: drop-shadow(0 0 6px var(--accent-2)); }
+@keyframes ecg { from { stroke-dashoffset: 840; } to { stroke-dashoffset: 0; } }
+.status-on { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .55rem; border-radius: 99px; color: var(--green); background: color-mix(in srgb, var(--green) 13%, transparent); font: 600 .62rem 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+.status-on::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ping 1.6s infinite; }
+.special { max-width: 560px; margin: 2.6rem auto 0; text-align: center; color: var(--muted); font-size: .92rem; }
 
-  .contact-info h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--white); margin-bottom: .8rem; }
-  .contact-info p { color: var(--muted); font-size: .92rem; line-height: 1.75; }
+/* ───────── PRECIOS ───────── */
+.seg-wrap { display: flex; justify-content: center; margin-bottom: 3rem; }
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface); }
+.seg button { position: relative; z-index: 1; padding: .75rem 1.4rem; border: 0; border-radius: 11px; background: none; color: var(--muted); font: 600 .92rem 'Geist', sans-serif; cursor: pointer; transition: color .35s; white-space: nowrap; }
+.seg button small { display: block; font: 500 .68rem 'Geist Mono', monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin-top: 2px; }
+.seg button[aria-selected="true"] { color: var(--on-accent); }
+.seg-ind { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 11px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 68%, #000)); box-shadow: 0 10px 28px -10px var(--accent); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .55s var(--ease); }
+.panel-intro { max-width: 720px; margin: 0 auto 2.4rem; text-align: center; }
+.panel-intro h3 { font: 800 clamp(1.5rem, 2.6vw, 2rem) 'Bricolage Grotesque', sans-serif; letter-spacing: -.025em; }
+.panel-intro p { color: var(--muted); margin-top: .6rem; }
+.note { display: flex; gap: .9rem; align-items: flex-start; max-width: 760px; margin: 0 auto 2.8rem; padding: 1.1rem 1.3rem; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); font-size: .96rem; }
+.note .ni { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--accent-2); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.note strong { color: var(--text); }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1060px; margin: 0 auto; align-items: stretch; }
+.plan { position: relative; display: flex; flex-direction: column; padding: 32px 28px 28px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); transition: transform .5s var(--ease), box-shadow .5s; }
+.plan:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.55); }
+@property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.plan.featured {
+  border-color: transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, conic-gradient(from var(--ang), var(--accent), var(--accent-2), transparent 30%, transparent 70%, var(--accent)) border-box;
+  box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 65%, transparent); animation: spinb 5s linear infinite;
+}
+.plan.featured.pop { animation: pop .6s var(--ease) var(--pd, 0ms) both, spinb 5s linear infinite; }
+@keyframes spinb { to { --ang: 360deg; } }
+.pop { animation: pop .6s var(--ease) var(--pd, 0ms) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.ribbon { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); padding: .32rem .85rem; border-radius: 99px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--on-accent); font: 700 .66rem 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 8px 22px -6px var(--accent); }
+.plan-name { display: flex; align-items: center; gap: .55rem; font: 500 .78rem 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.plan-name i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 12px var(--c); }
+.price { display: flex; align-items: flex-start; margin-top: 1.1rem; font: 800 3.6rem/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.045em; }
+.price .cur { font-size: 1.5rem; margin: .35rem .12rem 0 0; color: var(--muted); }
+.price .per { align-self: flex-end; margin: 0 0 .45rem .5rem; font: 500 .9rem 'Geist', sans-serif; letter-spacing: 0; color: var(--muted); }
+.plan-sub { margin-top: .5rem; color: var(--muted); font-size: .86rem; }
+.plan hr { border: 0; border-top: 1px dashed var(--line-2); margin: 1.4rem 0; }
+.feats { list-style: none; display: grid; gap: .72rem; margin-bottom: 1.8rem; }
+.feats li { display: flex; gap: .6rem; font-size: .93rem; }
+.feats li::before { content: '✓'; flex: none; display: grid; place-items: center; width: 19px; height: 19px; margin-top: 2px; border-radius: 6px; background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); font-size: .68rem; font-weight: 800; }
+.plan .btn { margin-top: auto; }
+.refill { margin-top: 2.2rem; text-align: center; color: var(--muted); font-size: .94rem; }
 
-  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
-  .form-field { display: flex; flex-direction: column; gap: .4rem; }
-  .form-field label { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1.2px; }
-  .form-field input, .form-field select, .form-field textarea {
-    background: var(--input-bg); border: 1px solid var(--border);
-    color: var(--text); border-radius: 9px;
-    padding: .78rem 1rem; font-size: .9rem;
-    font-family: 'DM Sans', sans-serif;
-    transition: border-color .2s, box-shadow .2s;
-    outline: none; resize: vertical;
-  }
-  .form-field input:focus, .form-field select:focus, .form-field textarea:focus {
-    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47,128,237,.12);
-  }
-  .form-field select option { background: #0d1829; }
-  .form-submit {
-    background: linear-gradient(135deg, var(--accent), #1a6dd8); color: #fff;
-    border: none; border-radius: 9px; padding: .95rem;
-    font-size: 1rem; font-weight: 700; cursor: pointer;
-    font-family: 'DM Sans', sans-serif;
-    box-shadow: 0 0 24px rgba(47,128,237,.35);
-    transition: all .2s;
-  }
-  .form-submit:hover { transform: translateY(-1px); box-shadow: 0 0 40px rgba(47,128,237,.55); }
+/* ───────── PAGO Y GARANTÍA ───────── */
+.pay-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; align-items: start; }
+.card { padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.card-title { display: flex; align-items: center; gap: .75rem; font: 800 1.3rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.015em; }
+.card-title .ci { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; color: var(--accent-2); background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+.card > p { color: var(--muted); font-size: .94rem; margin-top: .8rem; }
+.steps { position: relative; list-style: none; display: grid; gap: 28px; margin-top: 1.8rem; }
+.steps::before, .steps::after { content: ''; position: absolute; left: 18px; top: 20px; bottom: 20px; width: 2px; border-radius: 2px; }
+.steps::before { background: var(--line); }
+.steps::after { background: linear-gradient(var(--accent), var(--accent-2)); transform-origin: top; transform: scaleY(0); transition: transform 1.8s var(--ease) .3s; }
+.in .steps::after, html:not(.js) .steps::after { transform: scaleY(1); }
+.steps li { position: relative; z-index: 1; display: flex; gap: 16px; align-items: center; }
+.steps .n { width: 38px; height: 38px; flex: none; border-radius: 12px; display: grid; place-items: center; color: var(--on-accent); font: 700 .92rem 'Geist Mono', monospace; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, #000)); box-shadow: 0 0 0 6px var(--surface), 0 10px 22px -8px var(--accent); }
+.steps small { display: block; color: var(--faint); font: 500 .68rem 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; }
+.steps b { font-weight: 600; font-size: 1rem; }
+.pay-side { display: grid; gap: 16px; }
+.method { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2); transition: border-color .3s, transform .3s var(--ease); }
+.method:hover { border-color: var(--line-2); transform: translateX(4px); }
+.method .mi { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.1rem; }
+.method b { display: block; font-size: .96rem; }
+.method span { color: var(--muted); font-size: .83rem; }
+.method .rec { margin-left: auto; padding: .25rem .5rem; border-radius: 7px; background: color-mix(in srgb, var(--green) 13%, transparent); color: var(--green); font: 600 .64rem 'Geist Mono', monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+.guarantee { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--green) 32%, var(--line)); background: radial-gradient(420px 220px at 100% 0%, color-mix(in srgb, var(--green) 13%, transparent), transparent 70%), var(--surface); }
+.guarantee .card-title .ci { color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.guarantee .card-title { color: var(--green); }
+.guarantee strong { color: var(--text); }
+.g-list { list-style: none; display: grid; gap: .55rem; margin-top: 1.1rem; padding: 1rem 1.1rem; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--green) 22%, transparent); background: color-mix(in srgb, var(--green) 6%, transparent); font-size: .9rem; color: var(--muted); }
+.big100 { position: absolute; right: -10px; top: -26px; font: 800 7.5rem/1 'Bricolage Grotesque', sans-serif; letter-spacing: -.06em; color: color-mix(in srgb, var(--green) 6%, transparent); pointer-events: none; }
 
-  /* FOOTER */
-  footer {
-    background: var(--bg); border-top: 1px solid var(--border);
-    padding: 2.5rem 5%;
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 1rem;
-  }
-  .footer-left { display: flex; flex-direction: column; gap: .4rem; }
-  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--white); display: flex; align-items: center; gap: .4rem; }
-  .footer-logo span { color: var(--accent2); }
-  .footer-tagline { font-size: .78rem; color: var(--muted); }
-  .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
-  .footer-links { display: flex; gap: 1.5rem; }
-  .footer-links a { color: var(--muted); font-size: .8rem; text-decoration: none; transition: color .2s; }
-  .footer-links a:hover { color: var(--accent2); }
-  footer p { color: var(--muted); font-size: .8rem; }
+/* ───────── CONTACTO ───────── */
+.contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.contact .lead { color: var(--muted); font-size: 1.04rem; margin-top: 1rem; }
+.server {
+  position: relative; display: block; overflow: hidden; margin-top: 1.8rem; padding: 26px; border-radius: var(--radius); color: #fff; text-decoration: none;
+  background: radial-gradient(520px 260px at 0% 0%, rgba(255,255,255,.2), transparent 60%), linear-gradient(135deg, #5865f2, #3b44c4);
+  box-shadow: 0 30px 70px -30px rgba(88,101,242,.85); transition: transform .5s var(--ease), box-shadow .5s;
+}
+.server:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 0 40px 90px -30px rgba(88,101,242,1); }
+.server .wm { position: absolute; right: -36px; bottom: -44px; width: 210px; height: 210px; opacity: .12; transition: transform .8s var(--ease); }
+.server:hover .wm { transform: rotate(-12deg) scale(1.06); }
+.server-label { font: 600 .7rem 'Geist Mono', monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.server h3 { margin: .45rem 0 .35rem; font: 800 1.55rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+.server p { opacity: .88; font-size: .93rem; max-width: 34ch; }
+.server ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1rem; margin: 1.1rem 0 1.4rem; font-size: .86rem; }
+.server li::before { content: '✓  '; font-weight: 800; }
+.join { position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; height: 50px; border-radius: 13px; background: #fff; color: #3b44c4; font-weight: 700; font-size: .94rem; transition: transform .25s var(--ease); }
+.server:hover .join { transform: scale(1.02); }
+.join svg { width: 20px; height: 20px; }
+.dm { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.2rem; color: var(--muted); font-size: .9rem; text-decoration: none; transition: color .2s; }
+.dm:hover { color: var(--accent-2); }
+.dm svg { width: 16px; height: 16px; }
+.form-card { padding: 30px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.form-card h3 { font: 800 1.3rem 'Bricolage Grotesque', sans-serif; letter-spacing: -.015em; margin-bottom: 1.2rem; }
+.form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field label { font: 500 .72rem 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-2); color: var(--text);
+  font: 400 .96rem 'Geist', sans-serif; outline: none; transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field select {
+  appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%238d98ae' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center;
+}
+.field option { background: var(--surface); color: var(--text); }
+.field input::placeholder, .field textarea::placeholder { color: var(--faint); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); background-color: var(--surface); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.submit[data-state="ok"] { background: linear-gradient(135deg, #16a34a, #22c55e); box-shadow: 0 12px 32px -10px rgba(34,197,94,.7); color: #fff; }
+.submit[data-state="err"] { background: linear-gradient(135deg, #dc2626, #ef4444); box-shadow: 0 12px 32px -10px rgba(239,68,68,.7); color: #fff; }
+.submit:disabled { cursor: default; }
 
-  /* REVEAL */
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: .1s; }
-  .reveal-delay-2 { transition-delay: .22s; }
-  .reveal-delay-3 { transition-delay: .34s; }
-  .reveal-delay-4 { transition-delay: .46s; }
+/* ───────── FOOTER ───────── */
+.foot { position: relative; overflow: hidden; padding: 64px 0 28px; border-top: 1px solid var(--line); }
+.foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem; flex-wrap: wrap; }
+.foot-tag { margin-top: .6rem; color: var(--muted); font-size: .9rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+.foot-links a { color: var(--muted); text-decoration: none; font-size: .92rem; transition: color .2s; }
+.foot-links a:hover { color: var(--text); }
+.wordmark {
+  margin-top: 54px; text-align: center; white-space: nowrap; user-select: none; pointer-events: none;
+  font: 800 clamp(3.3rem, 15.2vw, 13.5rem)/.85 'Bricolage Grotesque', sans-serif; letter-spacing: -.06em;
+  background: linear-gradient(180deg, var(--line-2), transparent 92%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; margin-top: 18px; color: var(--faint); font-size: .84rem; }
 
-  /* RESPONSIVE */
-  @media(max-width:900px){ .nav-server { display:none; } }
-  @media(max-width:768px){
-    .nav-links { display:none; }
-    .hero-stats { flex-wrap:wrap; }
-    .stat { padding: .9rem 1.5rem; }
-    .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
-    .plan-card.featured::after { display:none; }
-    .footer-right { align-items: flex-start; }
-    #extras::before, #extras::after { display:none; }
-  }
-  @media(max-width:500px){
-    .hero-stats { flex-direction:column; }
-    .stat { border-right:none; border-bottom: 1px solid var(--border); }
-    .stat:last-child { border-bottom:none; }
-  }
-
-  /* ── THEME SWITCHER ── */
-  .theme-switcher {
-    position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 999;
-    display: flex; flex-direction: column; align-items: flex-end; gap: .6rem;
-  }
-  .theme-toggle-btn {
-    width: 44px; height: 44px; border-radius: 50%;
-    background: var(--surface); border: 1px solid var(--border);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem; transition: all .2s;
-    box-shadow: 0 4px 20px rgba(0,0,0,.4);
-    color: var(--text);
-  }
-  .theme-toggle-btn:hover { border-color: var(--accent); transform: scale(1.08); }
-  .theme-toggle-btn.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 4px 20px rgba(0,0,0,.4); }
-  .theme-panel {
-    display: flex; flex-direction: column; gap: .45rem; align-items: flex-end;
-    opacity: 0; pointer-events: none; transform: translateY(8px);
-    transition: opacity .2s, transform .2s;
-  }
-  .theme-panel.open { opacity: 1; pointer-events: all; transform: translateY(0); }
-  .theme-option {
-    display: flex; align-items: center; gap: .55rem;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 100px; padding: .4rem .85rem .4rem .5rem;
-    cursor: pointer; font-size: .78rem; font-weight: 700;
-    color: var(--text); transition: all .2s; white-space: nowrap;
-    box-shadow: 0 2px 12px rgba(0,0,0,.3);
-  }
-  .theme-option:hover { border-color: var(--accent); transform: translateX(-3px); }
-  .theme-option.active { border-color: var(--accent); color: var(--accent2); }
-  .theme-swatch {
-    width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0;
-    border: 2px solid rgba(255,255,255,.15);
-  }
-  .swatch-dark   { background: radial-gradient(circle at 35% 35%, #2f80ed, #050a14); }
-  .swatch-light  { background: radial-gradient(circle at 35% 35%, #60a5fa, #f0f4ff); }
-  .swatch-blue   { background: radial-gradient(circle at 35% 35%, #38bdf8, #00091a); }
-  .swatch-red    { background: radial-gradient(circle at 35% 35%, #f43f5e, #0f0003); }
-
+/* ───────── RESPONSIVE ───────── */
+@media (max-width: 1280px) { .nav-discord { display: none; } }
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .nav-actions { margin-left: auto; }
+  .burger { display: grid; }
+}
+@media (min-width: 1081px) { .mnav { display: none; } }
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { width: 100%; max-width: 580px; margin: 1.5rem auto 0; }
+  .dc, .hero-visual:hover .dc { transform: none; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "ia ia" "mod eco" "mod tic" "gam gam" "int int"; }
+  .extras { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+  .folio { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "main main" "plaza tsb" "yur sku" "sg cta"; }
+  .w-cta .plus-big { display: none; }
+  .plans { grid-template-columns: 1fr; max-width: 480px; }
+  .pay-grid, .contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .sec { padding: 88px 0; }
+  .hero { padding-bottom: 56px; }
+  .stats { grid-template-columns: 1fr 1fr; row-gap: 1.3rem; }
+  .stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .chip-float { display: none; }
+  .dc { grid-template-columns: minmax(0, 1fr); height: 450px; }
+  .dc-rail, .dc-head .topic { display: none; }
+  .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "ia" "mod" "eco" "tic" "gam" "int"; }
+  .tile, .work { padding: 22px; }
+  .folio { grid-template-columns: minmax(0, 1fr); grid-template-areas: "main" "plaza" "tsb" "yur" "sku" "sg" "cta"; }
+  .w-stats > div { padding: 0 10px; }
+  .w-stats b { font-size: 1.5rem; }
+  .w-flag { display: none; }
+  .seg button { padding: .7rem .9rem; font-size: .86rem; }
+  .server ul { grid-template-columns: 1fr; }
+  .card, .form-card { padding: 24px; }
+  .cta-row .btn { flex: 1 1 auto; }
+  .nav-cta .long { display: none; }
+  .durs span:not(.dur-ind) { font-size: .7rem; padding-inline: 0; }
+}
+@media (max-width: 480px) { .nav-cta { display: none; } }
+@media (min-width: 481px) { .mnav .mnav-cta { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .marquee-track, .ui-log ul { animation: none !important; }
+}
 </style>
 </head>
 <body>
 
+<!-- Íconos y degradado del logo (se usan con <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent-2)"/></linearGradient>
+  </defs>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#gLogo)"/><path d="M18 4 8 18h6.5l-2 10L23 14h-6.5l1.5-10z" fill="#fff"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 32 32"><path d="M18 4 8 18h6.5l-2 10L23 14h-6.5l1.5-10z" fill="#fff"/></symbol>
+</svg>
+
+<div id="progress" aria-hidden="true"></div>
+
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">
-    <div class="nav-logo-icon">⚡</div>
-    Synapz<span>Forge</span>
-  </div>
+<header class="nav" id="nav">
+  <a class="logo" href="#hero" aria-label="SynapzForge, inicio"><svg><use href="#i-logo"/></svg><span>Synapz<b>Forge</b></span></a>
   <ul class="nav-links">
     <li><a href="#showcase">Bots</a></li>
-    <li><a href="#extras">Sorteos & Hosteo</a></li>
+    <li><a href="#portafolio">Portafolio</a></li>
+    <li><a href="#extras">Sorteos &amp; Hosteo</a></li>
     <li><a href="#pricing">Precios</a></li>
-    <li><a href="#pago">Pago & Garantía</a></li>
+    <li><a href="#pago">Pago &amp; Garantía</a></li>
     <li><a href="#contacto">Contacto</a></li>
   </ul>
-  <div class="nav-right">
-    <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="nav-server">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-      Unirse al servidor
-    </a>
-    <a href="#contacto" class="nav-cta">Cotizar bot →</a>
+  <div class="nav-actions">
+    <div class="theme">
+      <button class="icon-btn" id="themeBtn" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu" title="Cambiar tema"><span class="sw"></span><span class="sr">Cambiar tema</span></button>
+      <div class="theme-menu" id="themeMenu" role="menu" aria-label="Tema">
+        <button role="menuitemradio" data-set="dark" aria-checked="false"><span class="sw sw-dark"></span>Oscuro</button>
+        <button role="menuitemradio" data-set="light" aria-checked="false"><span class="sw sw-light"></span>Blanco</button>
+        <button role="menuitemradio" data-set="blue" aria-checked="false"><span class="sw sw-blue"></span>Azul</button>
+        <button role="menuitemradio" data-set="red" aria-checked="false"><span class="sw sw-red"></span>Rojo</button>
+      </div>
+    </div>
+    <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-ghost btn-sm nav-discord"><svg><use href="#i-discord"/></svg>Unirse al servidor</a>
+    <a href="#contacto" class="btn btn-primary btn-sm nav-cta"><span>Cotizar<span class="long"> bot</span> →</span></a>
+    <button class="icon-btn burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav"><span><span></span><span></span></span></button>
   </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Menú">
+  <a href="#showcase">Bots</a>
+  <a href="#portafolio">Portafolio</a>
+  <a href="#extras">Sorteos &amp; Hosteo</a>
+  <a href="#pricing">Precios</a>
+  <a href="#pago">Pago &amp; Garantía</a>
+  <a href="#contacto">Contacto</a>
+  <a href="#contacto" class="btn btn-primary btn-block mnav-cta">Cotizar bot →</a>
+  <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-discord btn-block"><svg><use href="#i-discord"/></svg>Unirse al servidor</a>
 </nav>
 
+<main>
 <!-- HERO -->
-<section id="hero">
-  <div class="hero-glow"></div>
-  <div class="hero-glow-2"></div>
-
-  <div class="hero-badge">🤖 Desarrollo de bots a medida</div>
-
-  <h1 class="hero-title">
-    Bots de Discord<br>
-    <span class="grad">inteligentes & a medida</span>
-  </h1>
-
-  <p class="hero-sub">
-    Desarrollo bots completamente personalizados para tu servidor — con IA integrada, moderación avanzada, economía, tickets, sorteos y mucho más.
-  </p>
-
-  <div class="hero-btns">
-    <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="btn-discord-hero">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-      Unirse al servidor
-    </a>
-    <a href="#pricing" class="btn-primary">Ver planes →</a>
-    <a href="#showcase" class="btn-secondary">Ver ejemplos</a>
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="trace" style="top:22%;left:0;width:46%;--d:0s"></span>
+    <span class="trace" style="top:64%;right:0;width:40%;--d:2.2s"></span>
+    <span class="trace" style="top:86%;left:8%;width:55%;--d:4.1s"></span>
   </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow enter" style="--d:.05s"><span class="live">Disponible</span>Desarrollo de bots a medida</div>
+      <h1 class="h1">
+        <span class="line"><span style="--d:.12s">Bots de Discord</span></span>
+        <span class="line"><span style="--d:.26s"><span class="grad">inteligentes &amp; a&nbsp;medida</span></span></span>
+      </h1>
+      <p class="lead enter" style="--d:.45s">Desarrollo bots completamente personalizados para tu servidor — con IA integrada, moderación avanzada, economía, tickets, sorteos y mucho más.</p>
+      <div class="cta-row enter" style="--d:.58s">
+        <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-discord"><svg><use href="#i-discord"/></svg>Unirse al servidor</a>
+        <a href="#pricing" class="btn btn-primary">Ver planes →</a>
+        <a href="#showcase" class="btn btn-ghost">Ver ejemplos</a>
+      </div>
+      <dl class="stats enter" style="--d:.72s">
+        <div><dt>Personalizado</dt><dd><span data-count="100">100</span><em>%</em></dd></div>
+        <div><dt>Disponibilidad</dt><dd>24<em>/7</em></dd></div>
+        <div><dt>Entrega rápida</dt><dd><span data-count="2">2</span><em>h</em></dd></div>
+        <div><dt>Planes disponibles</dt><dd><span data-count="3">3</span><em>+</em></dd></div>
+      </dl>
+    </div>
 
-  <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">100<span>%</span></div>
-      <div class="stat-label">Personalizado</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">24<span>/7</span></div>
-      <div class="stat-label">Disponibilidad</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">2<span>h</span></div>
-      <div class="stat-label">Entrega rápida</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">3<span>+</span></div>
-      <div class="stat-label">Planes disponibles</div>
+    <div class="hero-visual">
+      <div class="chip-float cf-1" aria-hidden="true"><span class="cic"><svg class="ic-svg"><path d="M20 6 9 17l-5-5"/></svg></span><span>Pago único<small>sin mensualidad</small></span></div>
+      <div class="chip-float cf-2" aria-hidden="true"><span class="cic"><svg class="ic-svg"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>Entrega en 2–5 h<small>o te devuelvo tu dinero</small></span></div>
+      <p class="sr">Ejemplo animado de un bot en un canal de Discord: crea un sorteo, abre un ticket, contesta con IA y borra spam.</p>
+      <div class="dc" aria-hidden="true">
+        <div class="dc-rail">
+          <div class="srv on"><svg><use href="#i-bolt"/></svg></div>
+          <div class="srv-sep"></div>
+          <div class="srv">🎮</div>
+          <div class="srv">🎨</div>
+          <div class="srv">🎧</div>
+          <div class="srv add">+</div>
+        </div>
+        <div class="dc-main">
+          <div class="dc-head"><span class="hash">#</span>general<span class="topic">Bienvenidos a la comunidad</span><span class="online"><i></i>1,284 en línea</span></div>
+          <div class="dc-feed" id="dcFeed"></div>
+          <div class="dc-compose">
+            <div class="dc-ac" id="dcAc"></div>
+            <div class="dc-box"><span class="plus">+</span><span class="dc-input" id="dcInput" data-ph="Enviar mensaje a #general"></span></div>
+            <div class="dc-typing" id="dcTyping"><span class="tdots"><i></i><i></i><i></i></span><b>SynapzBot</b>&nbsp;está escribiendo…</div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- SHOWCASE -->
-<section id="showcase">
-  <div class="section-head reveal">
-    <div class="section-label">Lo que puedo construir</div>
-    <h2 class="section-title">Sistemas disponibles</h2>
-    <p class="section-sub">Cada módulo es desarrollado desde cero y adaptado exactamente a tu servidor.</p>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span><b>/</b>moderación</span><span><b>/</b>economía</span><span><b>/</b>tickets</span><span><b>/</b>sorteos</span><span><b>/</b>niveles</span><span><b>/</b>ia</span><span><b>/</b>música</span><span><b>/</b>anti-raid</span><span><b>/</b>logs</span><span><b>/</b>webhooks</span><span><b>/</b>hosteo-24-7</span>
+    <span><b>/</b>moderación</span><span><b>/</b>economía</span><span><b>/</b>tickets</span><span><b>/</b>sorteos</span><span><b>/</b>niveles</span><span><b>/</b>ia</span><span><b>/</b>música</span><span><b>/</b>anti-raid</span><span><b>/</b>logs</span><span><b>/</b>webhooks</span><span><b>/</b>hosteo-24-7</span>
   </div>
+</div>
 
-  <div class="showcase-grid">
-    <div class="bot-card reveal reveal-delay-1">
-      <div class="bot-icon">🤖</div>
-      <div class="bot-name">Inteligencia Artificial</div>
-      <div class="bot-desc">Chat con IA integrada (Claude API), respuestas automáticas inteligentes y asistentes personalizados por servidor.</div>
-      <div class="bot-tags"><span class="tag">Claude API</span><span class="tag">Chat</span><span class="tag">Automatización</span></div>
+<!-- SISTEMAS -->
+<section class="sec" id="showcase">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">01 · Lo que puedo construir</div>
+      <h2 class="h2">Sistemas disponibles</h2>
+      <p class="lead">Cada módulo es desarrollado desde cero y adaptado exactamente a tu servidor.</p>
     </div>
-    <div class="bot-card reveal reveal-delay-2">
-      <div class="bot-icon">🛡️</div>
-      <div class="bot-name">Moderación Avanzada</div>
-      <div class="bot-desc">Warns, bans, mutes, anti-spam, anti-raid, logs avanzados y filtros personalizables para mantener tu servidor seguro.</div>
-      <div class="bot-tags"><span class="tag">Anti-spam</span><span class="tag">Logs</span><span class="tag">Auto-mod</span></div>
+
+    <div class="bento">
+      <article class="tile t-ia spot rv">
+        <div class="tile-ui">
+          <div class="ui-chat" aria-hidden="true">
+            <div class="bub u"><small>mia</small>¿A qué hora es el torneo del sábado?</div>
+            <div class="bub b"><small>SynapzBot <i>APP</i></small>A las 6:00 pm 🏆 Ya van 24 inscritos. ¿Quieres que te anote?</div>
+            <div class="bub u"><small>mia</small>¡Sí, porfa!</div>
+          </div>
+        </div>
+        <div class="tile-title"><span class="ti"><svg class="ic-svg"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><h3>Inteligencia Artificial</h3></div>
+        <p>Chat con IA integrada (Claude API), respuestas automáticas inteligentes y asistentes personalizados por servidor.</p>
+        <div class="tags"><span class="tag">Claude API</span><span class="tag">Chat</span><span class="tag">Automatización</span></div>
+      </article>
+
+      <article class="tile t-mod spot rv" style="--rd:.1s">
+        <div class="tile-ui">
+          <div class="ui-log" aria-hidden="true">
+            <ul>
+              <li><time>12:04</time><span>🛡️ <b>anti-spam</b> · 3 mensajes borrados</span></li>
+              <li><time>12:05</time><span>⚠️ <b>warn</b> → @kev (1/3)</span></li>
+              <li><time>12:07</time><span>🔇 <b>mute 10m</b> → @raider_01</span></li>
+              <li><time>12:09</time><span>🚫 <b>anti-raid</b> · 14 cuentas bloqueadas</span></li>
+              <li><time>12:11</time><span>📝 <b>log</b> · mensaje editado en #general</span></li>
+              <li><time>12:13</time><span>🔨 <b>ban</b> → @scam_bot</span></li>
+              <li><time>12:16</time><span>🧹 <b>filtro</b> · palabra bloqueada</span></li>
+              <li><time>12:04</time><span>🛡️ <b>anti-spam</b> · 3 mensajes borrados</span></li>
+              <li><time>12:05</time><span>⚠️ <b>warn</b> → @kev (1/3)</span></li>
+              <li><time>12:07</time><span>🔇 <b>mute 10m</b> → @raider_01</span></li>
+              <li><time>12:09</time><span>🚫 <b>anti-raid</b> · 14 cuentas bloqueadas</span></li>
+              <li><time>12:11</time><span>📝 <b>log</b> · mensaje editado en #general</span></li>
+              <li><time>12:13</time><span>🔨 <b>ban</b> → @scam_bot</span></li>
+              <li><time>12:16</time><span>🧹 <b>filtro</b> · palabra bloqueada</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tile-title"><span class="ti"><svg class="ic-svg"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Moderación Avanzada</h3></div>
+        <p>Warns, bans, mutes, anti-spam, anti-raid, logs avanzados y filtros personalizables para mantener tu servidor seguro.</p>
+        <div class="tags"><span class="tag">Anti-spam</span><span class="tag">Logs</span><span class="tag">Auto-mod</span></div>
+      </article>
+
+      <article class="tile t-eco spot rv">
+        <div class="tile-ui">
+          <div class="ui-eco" aria-hidden="true">
+            <div class="bal"><div><small>Tu saldo</small><strong><span class="coin"></span>12,450</strong></div><span class="plus-chip">+250 /daily</span></div>
+            <div class="shop">🎨 Rol VIP<span class="p">5,000 <span class="coin sm"></span></span><span class="buy">Comprar</span></div>
+          </div>
+        </div>
+        <div class="tile-title"><span class="ti"><svg class="ic-svg"><circle cx="9" cy="9" r="6"/><path d="M15.6 9.4A6 6 0 1 1 9.4 15.6"/><path d="M9 6.5v5M7.5 8h2.8"/></svg></span><h3>Economía Virtual</h3></div>
+        <p>Sistema de moneda, tienda, inventario, recompensas diarias, trabajos y misiones para enganchar a tu comunidad.</p>
+        <div class="tags"><span class="tag">Moneda</span><span class="tag">Tienda</span><span class="tag">Ranking</span></div>
+      </article>
+
+      <article class="tile t-tic spot rv" style="--rd:.1s">
+        <div class="tile-ui">
+          <div class="ui-tk" aria-hidden="true">
+            <div class="tk-open">📩 Abrir ticket</div>
+            <div class="tk-row"><i></i>#ticket-0042<span>abierto</span></div>
+            <div class="tk-row closed"><i></i>#ticket-0041<span>cerrado</span></div>
+          </div>
+        </div>
+        <div class="tile-title"><span class="ti"><svg class="ic-svg"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2.5"/></svg></span><h3>Sistema de Tickets</h3></div>
+        <p>Panel interactivo con botones, canales privados automáticos, gestión de soporte y transcripciones.</p>
+        <div class="tags"><span class="tag">Soporte</span><span class="tag">Privado</span><span class="tag">Panel</span></div>
+      </article>
+
+      <article class="tile t-gam spot rv">
+        <div class="tile-ui">
+          <div class="ui-rank" aria-hidden="true">
+            <div class="rank-card">
+              <div class="rank-av">A</div>
+              <div class="rank-info">
+                <div class="rank-top">alex · Nivel 12<span>#3</span></div>
+                <div class="bar"><i></i></div>
+                <div class="rank-xp">840 / 1000 XP</div>
+              </div>
+            </div>
+            <div class="lb"><span>🥇 <b>mia</b> · 18</span><span>🥈 <b>kev</b> · 15</span><span>🥉 <b>alex</b> · 12</span></div>
+          </div>
+        </div>
+        <div class="tile-title"><span class="ti"><svg class="ic-svg"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></span><h3>Gaming &amp; Niveles</h3></div>
+        <p>Sistemas de XP y niveles, rankings, leaderboards, eventos automatizados y bots para juegos específicos.</p>
+        <div class="tags"><span class="tag">XP</span><span class="tag">Leaderboard</span><span class="tag">Eventos</span></div>
+      </article>
+
+      <article class="tile t-int spot rv" style="--rd:.1s">
+        <div class="tile-ui">
+          <div class="ui-int" aria-hidden="true">
+            <svg class="int-lines" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 15 20"/><path d="M50 50 15 80"/><path d="M50 50 85 16"/><path d="M50 50 88 50"/><path d="M50 50 85 84"/></svg>
+            <span class="node" style="left:15%;top:20%">REST API</span>
+            <span class="node" style="left:15%;top:80%">Webhooks</span>
+            <span class="node" style="left:85%;top:16%">MySQL</span>
+            <span class="node" style="left:88%;top:50%">MongoDB</span>
+            <span class="node" style="left:85%;top:84%">Tu web</span>
+            <span class="node core" style="left:50%;top:50%">⚡ Tu bot</span>
+          </div>
+        </div>
+        <div class="tile-title"><span class="ti"><svg class="ic-svg"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg></span><h3>Integraciones Externas</h3></div>
+        <p>Conexión con APIs externas, webhooks, bases de datos (MySQL, MongoDB) y páginas web propias.</p>
+        <div class="tags"><span class="tag">API</span><span class="tag">Webhooks</span><span class="tag">Base de datos</span></div>
+      </article>
     </div>
-    <div class="bot-card reveal reveal-delay-3">
-      <div class="bot-icon">💰</div>
-      <div class="bot-name">Economía Virtual</div>
-      <div class="bot-desc">Sistema de moneda, tienda, inventario, recompensas diarias, trabajos y misiones para enganchar a tu comunidad.</div>
-      <div class="bot-tags"><span class="tag">Moneda</span><span class="tag">Tienda</span><span class="tag">Ranking</span></div>
+  </div>
+</section>
+
+<!-- PORTAFOLIO -->
+<section class="sec alt" id="portafolio">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div class="kicker">02 · Portafolio</div>
+      <h2 class="h2">Bots que ya están trabajando</h2>
+      <p class="lead">Algunos de los bots que he construido para comunidades de Discord: clanes, servidores competitivos y comunidades de juegos.</p>
     </div>
-    <div class="bot-card reveal reveal-delay-1">
-      <div class="bot-icon">🎫</div>
-      <div class="bot-name">Sistema de Tickets</div>
-      <div class="bot-desc">Panel interactivo con botones, canales privados automáticos, gestión de soporte y transcripciones.</div>
-      <div class="bot-tags"><span class="tag">Soporte</span><span class="tag">Privado</span><span class="tag">Panel</span></div>
-    </div>
-    <div class="bot-card reveal reveal-delay-2">
-      <div class="bot-icon">🎮</div>
-      <div class="bot-name">Gaming & Niveles</div>
-      <div class="bot-desc">Sistemas de XP y niveles, rankings, leaderboards, eventos automatizados y bots para juegos específicos.</div>
-      <div class="bot-tags"><span class="tag">XP</span><span class="tag">Leaderboard</span><span class="tag">Eventos</span></div>
-    </div>
-    <div class="bot-card reveal reveal-delay-3">
-      <div class="bot-icon">🔗</div>
-      <div class="bot-name">Integraciones Externas</div>
-      <div class="bot-desc">Conexión con APIs externas, webhooks, bases de datos (MySQL, MongoDB) y páginas web propias.</div>
-      <div class="bot-tags"><span class="tag">API</span><span class="tag">Webhooks</span><span class="tag">Base de datos</span></div>
+
+    <div class="folio">
+      <article class="work w-main spot rv">
+        <div class="w-top">
+          <span class="w-av" style="--a:#3d7bff;--b:#5ce1e6">MZP</span>
+          <div><h3>MZP Bot</h3><span class="w-lang">Python · discord.py</span></div>
+          <span class="w-flag">★ Bot insignia</span>
+        </div>
+        <p>Mi bot más completo: torneos, PvP, mercado, música, tickets, Top Players, conexión con Roblox y moderación, todo en un solo bot con comandos slash y con prefijo.</p>
+        <div class="w-stats">
+          <div><b><span data-count="31">31</span></b><small>módulos</small></div>
+          <div><b><em>+</em><span data-count="140">140</span></b><small>comandos</small></div>
+          <div><b><em>~</em><span data-count="15">15</span><em>k</em></b><small>líneas de código</small></div>
+        </div>
+        <div class="w-mods">
+          <span>⚔️ Torneos</span><span>🥊 PvP</span><span>🛒 Mercado</span><span>🎵 Música</span><span>🎫 Tickets</span><span>🏆 Top Players</span><span>🟥 Roblox</span><span>🛡️ Moderación</span><span>🔇 Mute y blacklist</span><span>👋 Bienvenida</span><span>🎂 Cumpleaños</span><span>🎉 Sorteos</span><span>📊 Encuestas</span><span>💡 Sugerencias</span><span>🧱 Creador de embeds</span><span>📝 Logs</span><span>🤝 Alianzas</span><span class="more">+13 módulos más</span>
+        </div>
+      </article>
+
+      <article class="work w-plaza spot rv" style="--rd:.1s">
+        <div class="term" aria-hidden="true">
+          <div class="term-bar"><i></i><i></i><i></i><span>bot plaza</span></div>
+          <div class="term-body">
+            <div><span class="c">/plaza status</span><span>estado de cada bot</span></div>
+            <div><span class="c">/plaza restart tsb</span><span>reinicia un bot</span></div>
+            <div><span class="c">/plaza logs mzp</span><span>últimas líneas</span></div>
+            <div><span class="ok">✓ respaldo diario</span><span>backup.zip</span></div>
+          </div>
+        </div>
+        <div class="w-top">
+          <span class="w-av" style="--a:#f59e0b;--b:#f97316">BP</span>
+          <div><h3>Bot Plaza</h3><span class="w-lang">Python · gestor de bots</span></div>
+        </div>
+        <p>El panel que mantiene vivos a todos mis bots: los enciende, apaga y reinicia desde Discord, guarda respaldos diarios y anuncia cada versión nueva.</p>
+        <div class="w-meta"><span>Lo que hay detrás del hosteo 24/7</span></div>
+      </article>
+
+      <article class="work w-tsb spot rv">
+        <div class="w-top">
+          <span class="w-av" style="--a:#ef4444;--b:#f97316">TSB</span>
+          <div><h3>TSB Global</h3><span class="w-lang">Python · discord.py · base de datos</span></div>
+        </div>
+        <p>Para una comunidad competitiva de The Strongest Battlegrounds: sistema de ELO, duelos con cola de inscripción, rangos automáticos, Top 100 y perfiles de jugador.</p>
+        <div class="w-cmds"><code>/duelo</code><code>/inscribirse</code><code>/elo</code><code>/perfil</code></div>
+        <div class="w-meta"><span>+30 comandos</span><span>~4.4k líneas</span></div>
+      </article>
+
+      <article class="work w-yur spot rv" style="--rd:.1s">
+        <div class="w-top">
+          <span class="w-av" style="--a:#a855f7;--b:#ec4899">YU</span>
+          <div><h3>Yurin</h3><span class="w-lang">Python · discord.py</span></div>
+        </div>
+        <p>Bot de clan con verificación de nuevos miembros, tryouts, phases, rondas de torneo y un Top Players que se edita y se vuelve a publicar solo.</p>
+        <div class="w-cmds"><code>y!verif</code><code>y!tryout</code><code>y!asignar</code><code>y!top</code></div>
+        <div class="w-meta"><span>+30 comandos</span><span>~4.2k líneas</span></div>
+      </article>
+
+      <article class="work w-sku spot rv" style="--rd:.2s">
+        <div class="w-top">
+          <span class="w-av" style="--a:#475569;--b:#22c55e">SW</span>
+          <div><h3>Skull Warriorz</h3><span class="w-lang">Python · discord.py</span></div>
+        </div>
+        <p>Bot de clan con rangos automáticos, torneos con tabla de clasificación, alianzas que ponen el prefijo del clan aliado, sanciones, cumpleaños y respaldos del servidor.</p>
+        <div class="w-cmds"><code>sw!rango</code><code>sw!raund</code><code>sw!top</code><code>sw!alianza</code></div>
+        <div class="w-meta"><span>28 comandos</span><span>~2.8k líneas</span></div>
+      </article>
+
+      <article class="work w-sg spot rv">
+        <div class="w-top">
+          <span class="w-av" style="--a:#ec4899;--b:#f59e0b">SG</span>
+          <div><h3>Bot de Skullgirls</h3><span class="w-lang">JavaScript · discord.js · MongoDB</span></div>
+        </div>
+        <p>Para una comunidad de Skullgirls: guarda el ID de juego de cada quien, perfiles y notas en la nube, autorroles, advertencias y roles con colores RGB animados.</p>
+        <div class="w-cmds"><code>!rgbrol</code><code>!animrol</code><code>!profile</code><code>!id</code></div>
+        <div class="w-meta"><span>14 comandos</span><span>datos en MongoDB</span></div>
+      </article>
+
+      <article class="work w-cta rv" style="--rd:.1s">
+        <span class="plus-big" aria-hidden="true">+</span>
+        <h3>Tu bot puede ser el siguiente</h3>
+        <p>Cuéntame qué necesita tu servidor y lo construyo a medida, con los módulos que quieras.</p>
+        <div class="cta-row">
+          <a href="#contacto" class="btn btn-primary">Cotizar bot →</a>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-ghost"><svg><use href="#i-discord"/></svg>Unirse al servidor</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- SORTEOS, HOSTEO TEMPORAL Y PERMANENTE -->
-<section id="extras">
-  <div class="section-head reveal" style="text-align:center; max-width:100%; position:relative; z-index:1;">
-    <div class="section-label">Servicios adicionales</div>
-    <h2 class="section-title">Sorteos, Hosteo Temporal & Más</h2>
-    <p class="section-sub" style="margin:0 auto;">Más allá del desarrollo de bots — servicios especiales para potenciar tu comunidad sin complicaciones.</p>
-  </div>
-
-  <div class="extras-grid">
-
-    <!-- SORTEOS -->
-    <div class="extra-card gold-card reveal reveal-delay-1">
-      <div class="extra-shine gold-shine"></div>
-      <div class="live-pill"><div class="live-dot"></div> DISPONIBLE</div>
-      <div class="extra-icon gold-icon">🎉</div>
-      <div class="extra-badge badge-gold">⚡ Módulo especial</div>
-      <div class="extra-title">Sorteos en Discord</div>
-      <div class="extra-desc">
-        Organiza sorteos automáticos y profesionales en tu servidor. El bot elige ganadores al azar, gestiona requisitos y anuncia resultados solo.
-      </div>
-      <ul class="extra-features">
-        <li><span class="bullet bullet-gold">✓</span><span>Requisitos personalizados (rol, reacción, mensaje)</span></li>
-        <li><span class="bullet bullet-gold">✓</span><span>Múltiples ganadores configurables</span></li>
-        <li><span class="bullet bullet-gold">✓</span><span>Temporizador automático — termina solo</span></li>
-        <li><span class="bullet bullet-gold">✓</span><span>Anuncio de ganador con mención y embed</span></li>
-        <li><span class="bullet bullet-gold">✓</span><span>Panel de control para el staff de tu server</span></li>
-      </ul>
-      <div class="extra-footer">
-        <div class="extra-footer-note" style="color:var(--gold); font-weight:700;">Incluido en cualquier plan</div>
-        <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="extra-footer-link link-gold">Cotizar →</a>
-      </div>
+<!-- SORTEOS Y HOSTEO -->
+<section class="sec" id="extras">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="kicker">03 · Servicios adicionales</div>
+      <h2 class="h2">Sorteos, Hosteo Temporal &amp; Más</h2>
+      <p class="lead">Más allá del desarrollo de bots — servicios especiales para potenciar tu comunidad sin complicaciones.</p>
     </div>
 
-    <!-- HOSTEO TEMPORAL -->
-    <div class="extra-card purple-card reveal reveal-delay-2">
-      <div class="extra-shine purple-shine"></div>
-      <div class="extra-icon purple-icon">⏱️</div>
-      <div class="extra-badge badge-purple">🌐 Hosteo en la nube</div>
-      <div class="extra-title">Hosteo Temporal</div>
-      <div class="extra-desc">
-        ¿Necesitas tu bot activo por tiempo limitado? Sin compromisos de suscripción. Ideal para eventos, torneos o pruebas de concepto.
-      </div>
-      <ul class="extra-features">
-        <li><span class="bullet bullet-purple">✓</span><span>Activo 24/7 durante el período contratado</span></li>
-        <li><span class="bullet bullet-purple">✓</span><span>Disponible desde 1 día hasta varias semanas</span></li>
-        <li><span class="bullet bullet-purple">✓</span><span>Sin instalación — yo lo configuro todo</span></li>
-        <li><span class="bullet bullet-purple">✓</span><span>Pagas solo el tiempo que necesitas</span></li>
-        <li><span class="bullet bullet-purple">✓</span><span>Extensible si lo necesitas más tiempo</span></li>
-      </ul>
-      <div class="extra-footer">
-        <div class="extra-footer-note">Desde ~$2 USD / semana</div>
-        <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="extra-footer-link link-purple">Cotizar →</a>
-      </div>
+    <div class="extras">
+      <article class="xcard rv">
+        <span class="shine"></span>
+        <div class="x-ui" aria-hidden="true">
+          <div class="confetti">
+            <i style="left:8%;--k:var(--gold);--t:3.6s;--dl:-.4s"></i><i style="left:20%;--k:var(--accent-2);--t:4.4s;--dl:-2s"></i>
+            <i style="left:33%;--k:var(--red);--t:3.9s;--dl:-1.1s"></i><i style="left:66%;--k:var(--green);--t:4.2s;--dl:-2.8s"></i>
+            <i style="left:78%;--k:var(--gold);--t:3.5s;--dl:-1.7s"></i><i style="left:90%;--k:var(--purple);--t:4.6s;--dl:-.9s"></i>
+          </div>
+          <div class="gw"><small>Termina en</small><strong data-timer="8049">02:14:09</strong><span>🎉 <b data-grow>128</b> participantes</span></div>
+          <span class="pill-live">Disponible</span>
+        </div>
+        <span class="x-badge">⚡ Módulo especial</span>
+        <h3>Sorteos en Discord</h3>
+        <p>Organiza sorteos automáticos y profesionales en tu servidor. El bot elige ganadores al azar, gestiona requisitos y anuncia resultados solo.</p>
+        <ul class="checks">
+          <li>Requisitos personalizados (rol, reacción, mensaje)</li>
+          <li>Múltiples ganadores configurables</li>
+          <li>Temporizador automático — termina solo</li>
+          <li>Anuncio de ganador con mención y embed</li>
+          <li>Panel de control para el staff de tu server</li>
+        </ul>
+        <div class="x-foot"><span class="x-price">Incluido en cualquier plan</span><a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="x-link">Cotizar →</a></div>
+      </article>
+
+      <article class="xcard x-purple rv" style="--rd:.12s">
+        <span class="shine"></span>
+        <div class="x-ui" aria-hidden="true">
+          <div class="durs" style="--i:1"><span class="dur-ind"></span><span>1 día</span><span class="on">1 semana</span><span>2 semanas</span><span>1 mes</span></div>
+          <span class="sub">● bot activo solo el tiempo que pagas</span>
+        </div>
+        <span class="x-badge">🌐 Hosteo en la nube</span>
+        <h3>Hosteo Temporal</h3>
+        <p>¿Necesitas tu bot activo por tiempo limitado? Sin compromisos de suscripción. Ideal para eventos, torneos o pruebas de concepto.</p>
+        <ul class="checks">
+          <li>Activo 24/7 durante el período contratado</li>
+          <li>Disponible desde 1 día hasta varias semanas</li>
+          <li>Sin instalación — yo lo configuro todo</li>
+          <li>Pagas solo el tiempo que necesitas</li>
+          <li>Extensible si lo necesitas más tiempo</li>
+        </ul>
+        <div class="x-foot"><span class="x-note">Desde ~$2 USD / semana</span><a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="x-link">Cotizar →</a></div>
+      </article>
+
+      <article class="xcard x-blue rv" style="--rd:.24s">
+        <span class="shine"></span>
+        <div class="x-ui" aria-hidden="true">
+          <svg class="ecg" viewBox="0 0 300 80" preserveAspectRatio="none"><path class="base" d="M0 40H70l8-4 6 4h18l8-26 10 52 8-36 6 10h40l8-4 6 4h18l8-26 10 52 8-36 6 10h38"/><path class="beat" d="M0 40H70l8-4 6 4h18l8-26 10 52 8-36 6 10h40l8-4 6 4h18l8-26 10 52 8-36 6 10h38"/></svg>
+          <span class="status-on">En línea</span>
+          <span class="sub">reinicio automático si algo falla</span>
+        </div>
+        <span class="x-badge">☁️ Sin interrupciones</span>
+        <h3>Hosteo Permanente 24/7</h3>
+        <p>Deja tu bot corriendo de forma continua sin que hagas nada técnico. Yo me encargo de mantenerlo vivo, actualizado y funcionando.</p>
+        <ul class="checks">
+          <li>Bot activo sin interrupciones, todos los días</li>
+          <li>Reinicio automático si el bot falla</li>
+          <li>Monitoreo continuo del rendimiento</li>
+          <li>Soporte técnico incluido</li>
+          <li>Sin que instales ni configures nada</li>
+        </ul>
+        <div class="x-foot"><span class="x-price">+$5 USD / mes</span><a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="x-link">Activar →</a></div>
+      </article>
     </div>
 
-    <!-- HOSTEO PERMANENTE -->
-    <div class="extra-card blue-card reveal reveal-delay-3">
-      <div class="extra-shine blue-shine"></div>
-      <div class="extra-icon blue-icon">🚀</div>
-      <div class="extra-badge badge-blue">☁️ Sin interrupciones</div>
-      <div class="extra-title">Hosteo Permanente 24/7</div>
-      <div class="extra-desc">
-        Deja tu bot corriendo de forma continua sin que hagas nada técnico. Yo me encargo de mantenerlo vivo, actualizado y funcionando.
-      </div>
-      <ul class="extra-features">
-        <li><span class="bullet bullet-blue">✓</span><span>Bot activo sin interrupciones, todos los días</span></li>
-        <li><span class="bullet bullet-blue">✓</span><span>Reinicio automático si el bot falla</span></li>
-        <li><span class="bullet bullet-blue">✓</span><span>Monitoreo continuo del rendimiento</span></li>
-        <li><span class="bullet bullet-blue">✓</span><span>Soporte técnico incluido</span></li>
-        <li><span class="bullet bullet-blue">✓</span><span>Sin que instales ni configures nada</span></li>
-      </ul>
-      <div class="extra-footer">
-        <div class="extra-footer-note" style="color:var(--accent2); font-weight:700;">+$5 USD / mes</div>
-        <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="extra-footer-link link-blue">Activar →</a>
-      </div>
-    </div>
-
-  </div>
-
-  <div style="text-align:center; margin-top:2.5rem; position:relative; z-index:1;" class="reveal">
-    <p style="color:var(--muted); font-size:.85rem; max-width:560px; margin:0 auto;">
-      💬 ¿Tienes un caso especial en mente? Únete al servidor y cuéntanos — lo armamos a tu medida.
-    </p>
+    <p class="special rv">💬 ¿Tienes un caso especial en mente? Únete al servidor y cuéntanos — lo armamos a tu medida.</p>
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="pricing">
-
-  <div class="section-head reveal" style="text-align:center; max-width:100%;">
-    <div class="section-label">Desarrollo del bot</div>
-    <h2 class="section-title">Pago único — sin mensualidad</h2>
-    <p class="section-sub" style="margin:0 auto;">El desarrollo de tu bot es un <strong style="color:var(--accent2);">pago único</strong>. Lo que pagas es por construir tu bot a medida. No es una suscripción.</p>
-  </div>
-
-  <div style="max-width:760px; margin:0 auto 3rem; background:rgba(47,128,237,.07); border:1px solid rgba(47,128,237,.2); border-radius:14px; padding:1.3rem 1.6rem;" class="reveal">
-    <p style="font-size:.95rem; color:var(--text); line-height:1.75;">
-      💡 <strong style="color:var(--accent2);">¿Cómo funciona el precio?</strong><br>
-      El costo depende de los módulos que quieras. Contáctame y te preparo una cotización personalizada en minutos. El precio base empieza en <strong style="color:var(--white);">$10 USD</strong> y sube según las funciones.
-    </p>
-  </div>
-
-  <div class="pricing-grid" style="max-width:960px; margin:0 auto;">
-    <div class="plan-card reveal reveal-delay-1">
-      <div class="plan-name"><span class="plan-dot" style="background:#27ae60;"></span> Bot Básico</div>
-      <div class="plan-price"><sup>$</sup>15<sub> USD</sub></div>
-      <div class="plan-mxn">Pago único · sin mensualidad</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Moderación (warns, bans, mutes)</li>
-        <li>Comandos personalizados</li>
-        <li>Logs de actividad</li>
-        <li>Entrega en 2 horas aprox.</li>
-        <li>Soporte post-entrega</li>
-      </ul>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="plan-btn plan-btn-outline">Cotizar →</a>
+<!-- PRECIOS -->
+<section class="sec alt" id="pricing">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="kicker">04 · Precios</div>
+      <h2 class="h2">Elige tu plan</h2>
     </div>
-    <div class="plan-card featured reveal reveal-delay-2">
-      <div class="plan-name"><span class="plan-dot" style="background:#2f80ed;"></span> Bot Completo</div>
-      <div class="plan-price"><sup>$</sup>35<sub> USD</sub></div>
-      <div class="plan-mxn">Pago único · sin mensualidad</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Moderación avanzada</li>
-        <li>Economía + tienda + ranking</li>
-        <li>Sistema de tickets</li>
-        <li>XP y niveles</li>
-        <li>Entrega en 3-4 horas aprox.</li>
-        <li>Soporte prioritario</li>
-      </ul>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="plan-btn plan-btn-fill">Cotizar →</a>
-    </div>
-    <div class="plan-card reveal reveal-delay-3">
-      <div class="plan-name"><span class="plan-dot" style="background:#eb5757;"></span> Bot Todo en Uno</div>
-      <div class="plan-price"><sup>$</sup>60<sub> USD+</sub></div>
-      <div class="plan-mxn">Pago único · cotización a medida</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Todos los módulos disponibles</li>
-        <li>Música, social, seguridad</li>
-        <li>Integración con APIs externas</li>
-        <li>Panel de administración</li>
-        <li>Entrega en 5 horas aprox.</li>
-        <li>Soporte VIP</li>
-      </ul>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="plan-btn plan-btn-outline">Cotizar →</a>
-    </div>
-  </div>
 
-  <!-- IA -->
-  <div class="section-head reveal" style="text-align:center; max-width:100%; margin-top:5rem;">
-    <div class="section-label">Módulo de IA — opcional</div>
-    <h2 class="section-title">¿Quieres IA en tu bot?</h2>
-    <p class="section-sub" style="margin:0 auto;">La Inteligencia Artificial es un módulo <strong style="color:var(--accent2);">completamente opcional</strong>. Funciona por suscripción mensual ya que usa recursos externos. Tu bot funciona perfecto sin IA.</p>
-  </div>
+    <div class="seg-wrap rv">
+      <div class="seg" role="tablist" aria-label="Tipo de plan">
+        <span class="seg-ind" aria-hidden="true"></span>
+        <button role="tab" id="tab-bot" aria-selected="true" aria-controls="panel-bot">Desarrollo del bot<small>pago único</small></button>
+        <button role="tab" id="tab-ia" aria-selected="false" aria-controls="panel-ia" tabindex="-1">Módulo de IA<small>opcional · mensual</small></button>
+      </div>
+    </div>
 
-  <div class="pricing-grid" style="max-width:960px; margin:0 auto;">
-    <div class="plan-card reveal reveal-delay-1">
-      <div class="plan-name"><span class="plan-dot" style="background:#27ae60;"></span> IA Básica</div>
-      <div class="plan-price"><sup>$</sup>5<sub> USD/mes</sub></div>
-      <div class="plan-mxn">~ $90 MXN / mes</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Hasta 150 mensajes IA por día</li>
-        <li>Respuestas rápidas y funcionales</li>
-        <li>Ideal para comunidades pequeñas</li>
-        <li>Se añade a cualquier bot existente</li>
-      </ul>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="plan-btn plan-btn-outline">Agregar IA →</a>
+    <div role="tabpanel" id="panel-bot" aria-labelledby="tab-bot">
+      <div class="panel-intro">
+        <h3>Pago único — sin mensualidad</h3>
+        <p>El desarrollo de tu bot es un <span class="hl">pago único</span>. Lo que pagas es por construir tu bot a medida. No es una suscripción.</p>
+      </div>
+      <div class="note rv">
+        <span class="ni"><svg class="ic-svg"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></span>
+        <p><strong>¿Cómo funciona el precio?</strong><br>El costo depende de los módulos que quieras. Contáctame y te preparo una cotización personalizada en minutos. El precio base empieza en <strong>$10 USD</strong> y sube según las funciones.</p>
+      </div>
+      <div class="plans">
+        <article class="plan spot rv">
+          <div class="plan-name"><i style="--c:var(--green)"></i>Bot Básico</div>
+          <div class="price"><span class="cur">$</span>15<span class="per">USD</span></div>
+          <div class="plan-sub">Pago único · sin mensualidad</div>
+          <hr>
+          <ul class="feats">
+            <li>Moderación (warns, bans, mutes)</li>
+            <li>Comandos personalizados</li>
+            <li>Logs de actividad</li>
+            <li>Entrega en 2 horas aprox.</li>
+            <li>Soporte post-entrega</li>
+          </ul>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-ghost btn-block">Cotizar →</a>
+        </article>
+        <article class="plan featured rv" style="--rd:.1s">
+          <span class="ribbon">★ Recomendado</span>
+          <div class="plan-name"><i style="--c:var(--accent)"></i>Bot Completo</div>
+          <div class="price"><span class="cur">$</span>35<span class="per">USD</span></div>
+          <div class="plan-sub">Pago único · sin mensualidad</div>
+          <hr>
+          <ul class="feats">
+            <li>Moderación avanzada</li>
+            <li>Economía + tienda + ranking</li>
+            <li>Sistema de tickets</li>
+            <li>XP y niveles</li>
+            <li>Entrega en 3-4 horas aprox.</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-primary btn-block">Cotizar →</a>
+        </article>
+        <article class="plan spot rv" style="--rd:.2s">
+          <div class="plan-name"><i style="--c:var(--red)"></i>Bot Todo en Uno</div>
+          <div class="price"><span class="cur">$</span>60<span class="per">USD+</span></div>
+          <div class="plan-sub">Pago único · cotización a medida</div>
+          <hr>
+          <ul class="feats">
+            <li>Todos los módulos disponibles</li>
+            <li>Música, social, seguridad</li>
+            <li>Integración con APIs externas</li>
+            <li>Panel de administración</li>
+            <li>Entrega en 5 horas aprox.</li>
+            <li>Soporte VIP</li>
+          </ul>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-ghost btn-block">Cotizar →</a>
+        </article>
+      </div>
     </div>
-    <div class="plan-card featured reveal reveal-delay-2">
-      <div class="plan-name"><span class="plan-dot" style="background:#2f80ed;"></span> IA Premium</div>
-      <div class="plan-price"><sup>$</sup>12<sub> USD/mes</sub></div>
-      <div class="plan-mxn">~ $210 MXN / mes</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Hasta 400 mensajes IA por día</li>
-        <li>Mayor calidad de respuestas</li>
-        <li>Historial de conversación</li>
-        <li>Soporte para varios usuarios activos</li>
-        <li>Soporte prioritario</li>
-      </ul>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="plan-btn plan-btn-fill">Agregar IA →</a>
-    </div>
-    <div class="plan-card reveal reveal-delay-3">
-      <div class="plan-name"><span class="plan-dot" style="background:#eb5757;"></span> IA Pro</div>
-      <div class="plan-price"><sup>$</sup>25<sub> USD/mes</sub></div>
-      <div class="plan-mxn">~ $430 MXN / mes</div>
-      <hr class="plan-divider">
-      <ul class="plan-features">
-        <li>Hasta 800 mensajes IA por día</li>
-        <li>Modelo avanzado (mayor precisión)</li>
-        <li>Configuración personalizada</li>
-        <li>Prioridad en rendimiento</li>
-        <li>Soporte VIP</li>
-      </ul>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="plan-btn plan-btn-outline">Agregar IA →</a>
-    </div>
-  </div>
 
-  <div style="text-align:center; margin-top:2rem;" class="reveal">
-    <p style="color:var(--muted); font-size:.9rem;">
-      ⚡ ¿Picos de actividad? Ofrezco <strong style="color:var(--accent2);">recargas de créditos</strong> bajo demanda — pagas solo lo extra que necesites.
-    </p>
+    <div role="tabpanel" id="panel-ia" aria-labelledby="tab-ia" hidden>
+      <div class="panel-intro">
+        <h3>¿Quieres IA en tu bot?</h3>
+        <p>La Inteligencia Artificial es un módulo <span class="hl">completamente opcional</span>. Funciona por suscripción mensual ya que usa recursos externos. Tu bot funciona perfecto sin IA.</p>
+      </div>
+      <div class="plans">
+        <article class="plan spot">
+          <div class="plan-name"><i style="--c:var(--green)"></i>IA Básica</div>
+          <div class="price"><span class="cur">$</span>5<span class="per">USD/mes</span></div>
+          <div class="plan-sub">~ $90 MXN / mes</div>
+          <hr>
+          <ul class="feats">
+            <li>Hasta 150 mensajes IA por día</li>
+            <li>Respuestas rápidas y funcionales</li>
+            <li>Ideal para comunidades pequeñas</li>
+            <li>Se añade a cualquier bot existente</li>
+          </ul>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-ghost btn-block">Agregar IA →</a>
+        </article>
+        <article class="plan featured">
+          <span class="ribbon">★ Recomendado</span>
+          <div class="plan-name"><i style="--c:var(--accent)"></i>IA Premium</div>
+          <div class="price"><span class="cur">$</span>12<span class="per">USD/mes</span></div>
+          <div class="plan-sub">~ $210 MXN / mes</div>
+          <hr>
+          <ul class="feats">
+            <li>Hasta 400 mensajes IA por día</li>
+            <li>Mayor calidad de respuestas</li>
+            <li>Historial de conversación</li>
+            <li>Soporte para varios usuarios activos</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-primary btn-block">Agregar IA →</a>
+        </article>
+        <article class="plan spot">
+          <div class="plan-name"><i style="--c:var(--red)"></i>IA Pro</div>
+          <div class="price"><span class="cur">$</span>25<span class="per">USD/mes</span></div>
+          <div class="plan-sub">~ $430 MXN / mes</div>
+          <hr>
+          <ul class="feats">
+            <li>Hasta 800 mensajes IA por día</li>
+            <li>Modelo avanzado (mayor precisión)</li>
+            <li>Configuración personalizada</li>
+            <li>Prioridad en rendimiento</li>
+            <li>Soporte VIP</li>
+          </ul>
+          <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="btn btn-ghost btn-block">Agregar IA →</a>
+        </article>
+      </div>
+      <p class="refill">⚡ ¿Picos de actividad? Ofrezco <span class="hl">recargas de créditos</span> bajo demanda — pagas solo lo extra que necesites.</p>
+    </div>
   </div>
 </section>
 
 <!-- PAGO Y GARANTÍA -->
-<section id="pago" style="background:var(--bg2);">
-  <div class="section-head reveal" style="text-align:center; max-width:100%;">
-    <div class="section-label">Transparencia total</div>
-    <h2 class="section-title">Pago & Garantía</h2>
-    <p class="section-sub" style="margin:0 auto;">Sin sorpresas, sin letra chica.</p>
-  </div>
-
-  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; max-width:960px; margin:0 auto;">
-    <div class="bot-card reveal reveal-delay-1">
-      <div class="bot-icon">💳</div>
-      <div class="bot-name">Métodos de pago</div>
-      <div class="bot-desc" style="margin-bottom:1rem;">Acepto pagos internacionales de cualquier país sin problema.</div>
-      <div style="display:flex; flex-direction:column; gap:.6rem;">
-        <div style="background:rgba(47,128,237,.07); border:1px solid rgba(47,128,237,.18); border-radius:10px; padding:.85rem 1rem;">
-          <div style="font-weight:700; color:var(--white); font-size:.9rem; margin-bottom:.2rem;">USDT — Binance Pay</div>
-          <div style="font-size:.8rem; color:var(--muted);">Red: <strong style="color:var(--accent2);">TRC20</strong> · Sin comisiones · Recomendado</div>
-        </div>
-        <div style="background:rgba(47,128,237,.07); border:1px solid rgba(47,128,237,.18); border-radius:10px; padding:.85rem 1rem;">
-          <div style="font-weight:700; color:var(--white); font-size:.9rem; margin-bottom:.2rem;">PayPal</div>
-          <div style="font-size:.8rem; color:var(--muted);">Disponible para cualquier país · comisión del ~4%</div>
-        </div>
-      </div>
+<section class="sec" id="pago">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <div class="kicker">05 · Transparencia total</div>
+      <h2 class="h2">Pago &amp; Garantía</h2>
+      <p class="lead">Sin sorpresas, sin letra chica.</p>
     </div>
 
-    <div class="bot-card reveal reveal-delay-2">
-      <div class="bot-icon">📋</div>
-      <div class="bot-name">¿Cómo funciona?</div>
-      <div style="display:flex; flex-direction:column; gap:.7rem; margin-top:.5rem;">
-        <div style="display:flex; gap:.8rem; align-items:flex-start;">
-          <span style="background:linear-gradient(135deg,var(--accent),#1a6dd8); color:#fff; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:800; flex-shrink:0;">1</span>
-          <span style="font-size:.88rem; color:var(--muted);">Únete al servidor o escríbeme por Discord</span>
-        </div>
-        <div style="display:flex; gap:.8rem; align-items:flex-start;">
-          <span style="background:linear-gradient(135deg,var(--accent),#1a6dd8); color:#fff; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:800; flex-shrink:0;">2</span>
-          <span style="font-size:.88rem; color:var(--muted);">Te mando la cotización exacta en menos de 10 minutos</span>
-        </div>
-        <div style="display:flex; gap:.8rem; align-items:flex-start;">
-          <span style="background:linear-gradient(135deg,var(--accent),#1a6dd8); color:#fff; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:800; flex-shrink:0;">3</span>
-          <span style="font-size:.88rem; color:var(--muted);">Realizas el pago y me avisas — empiezo de inmediato</span>
-        </div>
-        <div style="display:flex; gap:.8rem; align-items:flex-start;">
-          <span style="background:linear-gradient(135deg,var(--accent),#1a6dd8); color:#fff; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:.75rem; font-weight:800; flex-shrink:0;">4</span>
-          <span style="font-size:.88rem; color:var(--muted);">Recibes tu bot en 2 a 5 horas según la complejidad</span>
-        </div>
+    <div class="pay-grid">
+      <div class="card rv">
+        <div class="card-title"><span class="ci"><svg class="ic-svg"><path d="M9 5h11M9 12h11M9 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg></span>¿Cómo funciona?</div>
+        <ol class="steps">
+          <li><span class="n">1</span><div><small>Paso 1</small><b>Únete al servidor o escríbeme por Discord</b></div></li>
+          <li><span class="n">2</span><div><small>Paso 2</small><b>Te mando la cotización exacta en menos de 10 minutos</b></div></li>
+          <li><span class="n">3</span><div><small>Paso 3</small><b>Realizas el pago y me avisas — empiezo de inmediato</b></div></li>
+          <li><span class="n">4</span><div><small>Paso 4</small><b>Recibes tu bot en 2 a 5 horas según la complejidad</b></div></li>
+        </ol>
       </div>
-    </div>
 
-    <div class="bot-card reveal reveal-delay-3" style="border-color:rgba(39,174,96,.25);">
-      <div class="bot-icon" style="background:linear-gradient(135deg,#27ae60,#2ecc71);">🛡️</div>
-      <div class="bot-name" style="color:#2ecc71;">Garantía de entrega</div>
-      <div class="bot-desc">Si no entrego tu bot en el plazo acordado tras confirmar tu pago, te devuelvo el <strong style="color:var(--white);">100% de tu dinero</strong> sin preguntas.</div>
-      <div style="margin-top:1rem; background:rgba(39,174,96,.07); border:1px solid rgba(39,174,96,.18); border-radius:10px; padding:.85rem 1rem;">
-        <div style="font-size:.82rem; color:var(--muted); line-height:1.7;">
-          ⏱️ Entrega en <strong style="color:var(--white);">2 a 5 horas</strong> tras confirmar pago<br>
-          ✅ El plazo comienza cuando <strong style="color:var(--white);">yo confirmo</strong> el pago<br>
-          💬 Avísame cuando pagues para empezar
+      <div class="pay-side">
+        <div class="card rv" style="--rd:.1s">
+          <div class="card-title"><span class="ci"><svg class="ic-svg"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg></span>Métodos de pago</div>
+          <p>Acepto pagos internacionales de cualquier país sin problema.</p>
+          <div class="method"><span class="mi" style="background:#26a17b">₮</span><div><b>USDT — Binance Pay</b><span>Red: TRC20 · Sin comisiones</span></div><span class="rec">Recomendado</span></div>
+          <div class="method"><span class="mi" style="background:#0070e0">P</span><div><b>PayPal</b><span>Disponible para cualquier país · comisión del ~4%</span></div></div>
+        </div>
+        <div class="card guarantee rv" style="--rd:.2s">
+          <span class="big100" aria-hidden="true">100%</span>
+          <div class="card-title"><span class="ci"><svg class="ic-svg"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Garantía de entrega</div>
+          <p>Si no entrego tu bot en el plazo acordado tras confirmar tu pago, te devuelvo el <strong>100% de tu dinero</strong> sin preguntas.</p>
+          <ul class="g-list">
+            <li>⏱️ Entrega en <strong>2 a 5 horas</strong> tras confirmar pago</li>
+            <li>✅ El plazo comienza cuando <strong>yo confirmo</strong> el pago</li>
+            <li>💬 Avísame cuando pagues para empezar</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -995,202 +1284,347 @@
 </section>
 
 <!-- CONTACTO -->
-<section id="contacto">
-  <div class="contact-wrap">
-    <div class="contact-info reveal">
-      <div class="section-label">Contacto</div>
-      <h3>¿Listo para tu bot?</h3>
-      <p>La forma más rápida de cotizar es directamente en nuestro servidor de Discord — respuesta en minutos, sin formularios.</p>
-
-      <!-- SERVIDOR — MÉTODO PRINCIPAL -->
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" class="server-card" style="display:block; text-decoration:none;">
-        <div class="server-card-label">Método recomendado</div>
-        <div class="server-card-title">🏠 Servidor de SynapzForge</div>
-        <div class="server-card-desc">Únete para cotizar, ver ejemplos, participar en sorteos gratuitos y hablar directo con el desarrollador.</div>
-        <div class="server-card-features">
-          <span>Respuesta en minutos</span>
-          <span>Cotizaciones gratis sin compromiso</span>
-          <span>Sorteos y hosteos de prueba gratis</span>
-          <span>Soporte para clientes activos</span>
-        </div>
-        <div class="btn-join-server">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-          Unirse al servidor — discord.gg/bfEYWKQSAM
-        </div>
+<section class="sec alt" id="contacto">
+  <div class="wrap contact">
+    <div class="rv">
+      <div class="kicker">06 · Contacto</div>
+      <h2 class="h2">¿Listo para tu bot?</h2>
+      <p class="lead">La forma más rápida de cotizar es directamente en nuestro servidor de Discord — respuesta en minutos, sin formularios.</p>
+      <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener" class="server">
+        <svg class="wm" aria-hidden="true"><use href="#i-discord"/></svg>
+        <div class="server-label">⭐ Método recomendado</div>
+        <h3>Servidor de SynapzForge</h3>
+        <p>Únete para cotizar, ver ejemplos, participar en sorteos gratuitos y hablar directo con el desarrollador.</p>
+        <ul>
+          <li>Respuesta en minutos</li>
+          <li>Cotizaciones gratis sin compromiso</li>
+          <li>Sorteos y hosteos de prueba gratis</li>
+          <li>Soporte para clientes activos</li>
+        </ul>
+        <span class="join"><svg><use href="#i-discord"/></svg>Unirse — discord.gg/bfEYWKQSAM</span>
       </a>
-
-      <a href="https://discord.com/users/mzpdon" target="_blank" class="contact-dm-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
-        O escríbeme directo: MD @mzpdon
-      </a>
+      <a href="https://discord.com/users/mzpdon" target="_blank" rel="noopener" class="dm"><svg><use href="#i-discord"/></svg>O escríbeme directo: MD @mzpdon</a>
     </div>
 
-    <form class="contact-form reveal reveal-delay-2" id="contact-form" action="https://formspree.io/f/mgopvkvq" method="POST">
-      <div class="form-field">
-        <label>Tu nombre</label>
-        <input type="text" name="nombre" placeholder="Ej: Alex" required/>
-      </div>
-      <div class="form-field">
-        <label>Discord</label>
-        <input type="text" name="discord" placeholder="usuario#0000 o @usuario" required/>
-      </div>
-      <div class="form-field">
-        <label>Plan de interés</label>
-        <select name="plan">
-          <option>Bot Básico — desde $15 USD (pago único)</option>
-          <option selected>Bot Completo — desde $35 USD (pago único)</option>
-          <option>Bot Todo en Uno — desde $60 USD (pago único)</option>
-          <option>Sorteos en Discord</option>
-          <option>Hosteo Temporal</option>
-          <option>Hosteo Permanente 24/7 — +$5 USD/mes</option>
-          <option>Agregar IA Básica — $5 USD/mes</option>
-          <option>Agregar IA Premium — $12 USD/mes</option>
-          <option>Agregar IA Pro — $25 USD/mes</option>
-          <option>Cotización personalizada</option>
-        </select>
-      </div>
-      <div class="form-field">
-        <label>Descripción</label>
-        <textarea name="descripcion" rows="3" placeholder="¿Qué necesitas para tu servidor?"></textarea>
-      </div>
-      <button type="submit" class="form-submit" id="submit-btn">Enviar mensaje →</button>
-    </form>
+    <div class="form-card rv" style="--rd:.12s">
+      <h3>O déjame un mensaje</h3>
+      <form class="form" id="contact-form" action="https://formspree.io/f/mgopvkvq" method="POST">
+        <div class="field">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" type="text" name="nombre" placeholder="Ej: Alex" required>
+        </div>
+        <div class="field">
+          <label for="f-discord">Discord</label>
+          <input id="f-discord" type="text" name="discord" placeholder="@usuario" required>
+        </div>
+        <div class="field">
+          <label for="f-plan">Plan de interés</label>
+          <select id="f-plan" name="plan">
+            <option>Bot Básico — desde $15 USD (pago único)</option>
+            <option selected>Bot Completo — desde $35 USD (pago único)</option>
+            <option>Bot Todo en Uno — desde $60 USD (pago único)</option>
+            <option>Sorteos en Discord</option>
+            <option>Hosteo Temporal</option>
+            <option>Hosteo Permanente 24/7 — +$5 USD/mes</option>
+            <option>Agregar IA Básica — $5 USD/mes</option>
+            <option>Agregar IA Premium — $12 USD/mes</option>
+            <option>Agregar IA Pro — $25 USD/mes</option>
+            <option>Cotización personalizada</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-desc">Descripción</label>
+          <textarea id="f-desc" name="descripcion" rows="3" placeholder="¿Qué necesitas para tu servidor?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block submit" id="submit-btn">Enviar mensaje →</button>
+      </form>
+    </div>
   </div>
 </section>
+</main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-left">
-    <div class="footer-logo">Synapz<span>Forge</span></div>
-    <div class="footer-tagline">Desarrollo de bots Discord personalizados · MD: mzpdon</div>
-  </div>
-  <div class="footer-right">
-    <div class="footer-links">
-      <a href="#showcase">Bots</a>
-      <a href="#extras">Sorteos & Hosteo</a>
-      <a href="#pricing">Precios</a>
-      <a href="https://discord.gg/bfEYWKQSAM" target="_blank">Servidor</a>
-      <a href="#contacto">Contacto</a>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="logo" href="#hero"><svg><use href="#i-logo"/></svg><span>Synapz<b>Forge</b></span></a>
+        <p class="foot-tag">Desarrollo de bots Discord personalizados · MD: mzpdon</p>
+      </div>
+      <nav class="foot-links" aria-label="Pie de página">
+        <a href="#showcase">Bots</a>
+        <a href="#portafolio">Portafolio</a>
+        <a href="#extras">Sorteos &amp; Hosteo</a>
+        <a href="#pricing">Precios</a>
+        <a href="https://discord.gg/bfEYWKQSAM" target="_blank" rel="noopener">Servidor</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
     </div>
-    <p>© 2025 SynapzForge · discord.gg/bfEYWKQSAM</p>
+    <div class="wordmark" aria-hidden="true">SynapzForge</div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> SynapzForge</span><span>discord.gg/bfEYWKQSAM</span></div>
   </div>
 </footer>
 
 <script>
-  const reveals = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  reveals.forEach(el => observer.observe(el));
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const pad = (n) => String(n).padStart(2, '0');
+  const root = document.documentElement;
 
-  const form = document.getElementById('contact-form');
-  const btn  = document.getElementById('submit-btn');
-  form.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    btn.textContent = 'Enviando...';
-    btn.disabled = true;
-    try {
-      const res = await fetch(form.action, {
-        method: 'POST', body: new FormData(form),
-        headers: { 'Accept': 'application/json' }
+  /* ── Tema (misma clave que la versión anterior, así se conserva lo que eligió cada quien) ── */
+  const THEMES = ['dark', 'light', 'blue', 'red'];
+  const themeBtn = $('#themeBtn'), themeMenu = $('#themeMenu');
+  function applyTheme(id) {
+    if (!THEMES.includes(id)) id = 'dark';
+    if (id === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', id);
+    try { localStorage.setItem('synapz-theme', id); } catch (e) {}
+    $$('[data-set]', themeMenu).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.set === id)));
+  }
+  let saved = 'dark';
+  try { saved = localStorage.getItem('synapz-theme') || 'dark'; } catch (e) {}
+  applyTheme(saved);
+  const closeTheme = () => { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); };
+  themeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    themeBtn.setAttribute('aria-expanded', String(themeMenu.classList.toggle('open')));
+  });
+  themeMenu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-set]');
+    if (b) { applyTheme(b.dataset.set); closeTheme(); }
+  });
+
+  /* ── Menú de celular ── */
+  const burger = $('#burger'), mnav = $('#mnav');
+  const setMenu = (open) => { mnav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); };
+  burger.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!mnav.classList.contains('open')); });
+  $$('a', mnav).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.theme')) closeTheme();
+    if (!e.target.closest('#mnav')) setMenu(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeTheme(); setMenu(false); } });
+
+  /* ── Barra de progreso, nav y sección activa ── */
+  const nav = $('#nav'), bar = $('#progress');
+  let ticking = false;
+  const onScroll = () => {
+    const max = root.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    nav.classList.toggle('scrolled', scrollY > 20);
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+  const links = $$('.nav-links a');
+  const secIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach((s) => secIO.observe(s));
+
+  /* ── Aparecer al bajar ── */
+  const rvIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  $$('.rv').forEach((el) => rvIO.observe(el));
+
+  /* ── Números que cuentan ── */
+  const countIO = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    countIO.unobserve(e.target);
+    if (reduce) return;
+    const el = e.target, to = Number(el.dataset.count), t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  $$('[data-count]').forEach((el) => countIO.observe(el));
+
+  /* ── Luz que sigue al cursor ── */
+  document.addEventListener('pointermove', (e) => {
+    const t = e.target.closest && e.target.closest('.spot');
+    if (!t) return;
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--x', `${e.clientX - r.left}px`);
+    t.style.setProperty('--y', `${e.clientY - r.top}px`);
+  }, { passive: true });
+  const hero = $('#hero');
+  hero.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    hero.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    hero.style.setProperty('--my', `${e.clientY - r.top}px`);
+  }, { passive: true });
+
+  /* ── Precios: pestañas ── */
+  const tabs = $$('.seg [role="tab"]'), seg = $('.seg');
+  function selectTab(tab) {
+    tabs.forEach((t, i) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      $(`#${t.getAttribute('aria-controls')}`).hidden = !on;
+      if (on) seg.style.setProperty('--i', i);
+    });
+    $$(`#${tab.getAttribute('aria-controls')} .plan`).forEach((p, i) => {
+      p.classList.add('in');
+      p.classList.remove('pop'); void p.offsetWidth;
+      p.style.setProperty('--pd', `${i * 90}ms`);
+      p.classList.add('pop');
+    });
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => selectTab(t)));
+  seg.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = (tabs.indexOf(document.activeElement) + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[i].focus(); selectTab(tabs[i]);
+  });
+
+  /* ── Contadores de las tarjetas de sorteo y hosteo ── */
+  {
+    setInterval(() => {
+      $$('[data-timer]').forEach((el) => {
+        const s = (Number(el.dataset.timer) + 8049) % 8050;
+        el.dataset.timer = s;
+        el.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
       });
+      $$('[data-cd]').forEach((el) => {
+        const s = (Number(el.dataset.cd) + 3599) % 3600;
+        el.dataset.cd = s;
+        el.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+      });
+    }, 1000);
+    setInterval(() => { $$('[data-grow]').forEach((el) => { if (Math.random() < 0.5) el.textContent = Number(el.textContent) + 1; }); }, 2200);
+    setInterval(() => { $$('[data-pp]').forEach((el) => { const n = Number(el.textContent); if (n < 64 && Math.random() < 0.75) el.textContent = n + 1; }); }, 220);
+    const durs = $('.durs');
+    if (durs) {
+      let i = 1;
+      setInterval(() => {
+        i = (i + 1) % 4;
+        durs.style.setProperty('--i', i);
+        $$('span:not(.dur-ind)', durs).forEach((s, k) => s.classList.toggle('on', k === i));
+      }, 1800);
+    }
+  }
+
+  /* ── Ventana de Discord del hero ── */
+  const dc = $('.dc');
+  const feed = $('#dcFeed'), input = $('#dcInput'), ac = $('#dcAc'), typing = $('#dcTyping');
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.15 }).observe(dc);
+  const gate = async () => { while (!visible || document.hidden) await sleep(300); };
+  const wait = async (ms) => { await gate(); await sleep(ms); };
+  const stamp = () => { const d = new Date(); return `Hoy a las ${d.getHours()}:${pad(d.getMinutes())}`; };
+  const BOLT = '<svg viewBox="0 0 32 32"><path d="M18 4 8 18h6.5l-2 10L23 14h-6.5l1.5-10z" fill="#fff"/></svg>';
+  const ALEX = { name: 'alex', color: '#f59e0b' };
+  const SPAM = { name: 'free_nitro', color: '#80848e' };
+
+  function post({ user, bot = false, ref = null, html, cls = '' }) {
+    const el = document.createElement('div');
+    el.className = `m ${cls}`;
+    const av = bot ? `<div class="av bot">${BOLT}</div>` : `<div class="av" style="--c:${user.color}">${user.name[0].toUpperCase()}</div>`;
+    const name = bot ? '<b class="bn">SynapzBot</b><span class="app">APP</span>' : `<b style="color:${user.color}">${user.name}</b>`;
+    el.innerHTML = (ref ? `<div class="ref"><span class="ref-av" style="--c:${ref.color}"></span><b style="color:${ref.color}">${ref.name}</b> usó <span class="cmd">${ref.cmd}</span></div>` : '')
+      + `<div class="m-row">${av}<div class="mb"><div class="mh">${name}<time>${stamp()}</time></div><div class="mt">${html}</div></div></div>`;
+    feed.append(el);
+    while (feed.children.length > 5) feed.firstElementChild.remove();
+    return el;
+  }
+
+  const CMDS = [['/sorteo', 'Crea un sorteo con temporizador'], ['/ticket', 'Abre un ticket privado de soporte'], ['/rank', 'Muestra tu nivel y tu XP'], ['/daily', 'Cobra tu recompensa diaria']];
+  function suggest(text) {
+    const word = text.split(' ')[0];
+    if (!word.startsWith('/') || text.includes(' ')) { ac.classList.remove('open'); return; }
+    const list = CMDS.filter(([c]) => c.startsWith(word));
+    ac.innerHTML = '<div class="ac-h">Comandos de SynapzBot</div>' + list.map(([c, d], i) => `<div class="ac-i${i ? '' : ' on'}"><b>${c}</b><span>${d}</span></div>`).join('');
+    ac.classList.toggle('open', list.length > 0);
+  }
+  async function type(text) {
+    for (const ch of text) {
+      await gate();
+      input.textContent += ch;
+      suggest(input.textContent);
+      await sleep(ch === ' ' ? 110 : 38 + Math.random() * 60);
+    }
+    await wait(480);
+    input.textContent = '';
+    ac.classList.remove('open');
+  }
+
+  const giveaway = () => '<div class="embed" style="--ec:#f5c451"><div class="et">🎉 Sorteo · Discord Nitro</div><div class="ed">Pulsa el botón para participar. El ganador sale al azar.</div>'
+    + '<div class="ef"><div><span>Termina en</span><b data-cd="3599">59:59</b></div><div><span>Ganadores</span><b>1</b></div><div><span>Requisito</span><b>@Miembro</b></div></div></div>'
+    + '<div class="dbtns"><span class="dbtn ok">🎉 Participar · <b data-pp>0</b></span></div>';
+  const ticket = () => '<div class="embed" style="--ec:#5865f2"><div class="et">🎫 Ticket abierto</div><div class="ed">Se creó <span class="chan">#ticket-0042</span>. El staff te atiende en un momento.</div></div>'
+    + '<div class="dbtns"><span class="dbtn red">🔒 Cerrar</span><span class="dbtn">✋ Reclamar</span></div>';
+  const answer = () => '¡Habla en el server y entra a los eventos para ganar XP! Te faltan <b>160 XP</b> para el nivel 12 🚀<div class="xp"><i></i></div>';
+  const automod = () => '<div class="embed" style="--ec:#f23f43"><div class="et">🛡️ Auto-mod</div><div class="ed">Borré un mensaje con un enlace sospechoso. <span class="mention">@free_nitro</span> quedó silenciado 10 min.</div></div>';
+
+  async function scene() {
+    await type('/sorteo premio:Nitro');
+    post({ bot: true, ref: { ...ALEX, cmd: '/sorteo' }, html: giveaway() });
+    await wait(3600);
+    await type('/ticket');
+    post({ bot: true, ref: { ...ALEX, cmd: '/ticket' }, html: ticket() });
+    await wait(3000);
+    await type('@SynapzBot ¿cómo subo de nivel?');
+    post({ user: ALEX, html: '<span class="mention">@SynapzBot</span> ¿cómo subo de nivel?' });
+    typing.classList.add('on');
+    await wait(1700);
+    typing.classList.remove('on');
+    const reply = post({ bot: true, html: answer() });
+    await wait(800);
+    reply.querySelector('.xp i').style.width = '100%';
+    await wait(1500);
+    post({ bot: true, html: '⬆️ <b>alex</b> subió a <b>nivel 12</b> y ganó el rol <span class="role">@Veterano</span>' });
+    await wait(2800);
+    const spam = post({ user: SPAM, html: 'FREE NITRO 🎁 reclámalo en mi perfil 👀👀', cls: 'spam' });
+    await wait(1500);
+    spam.classList.add('zap');
+    await wait(650);
+    spam.querySelector('.mt').innerHTML = '<span class="removed">Mensaje eliminado por Auto-mod</span>';
+    spam.classList.remove('zap');
+    post({ bot: true, html: automod() });
+    await wait(4200);
+    feed.classList.add('fade');
+    await sleep(470);
+    feed.replaceChildren();
+    feed.classList.remove('fade');
+  }
+
+  (async () => { await sleep(1100); for (;;) await scene(); })();
+
+  /* ── Formulario (Formspree, igual que antes) ── */
+  const form = $('#contact-form'), btn = $('#submit-btn');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.dataset.state = 'sending';
+    btn.textContent = 'Enviando…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (res.ok) {
+        btn.dataset.state = 'ok';
         btn.textContent = '✓ ¡Mensaje enviado! Te contactaré pronto';
-        btn.style.background = 'linear-gradient(135deg,#27ae60,#2ecc71)';
-        btn.style.boxShadow = '0 0 24px rgba(39,174,96,.4)';
         form.reset();
       } else {
+        btn.dataset.state = 'err';
         btn.textContent = '❌ Error al enviar — únete al servidor';
-        btn.style.background = 'linear-gradient(135deg,#eb5757,#c0392b)';
         btn.disabled = false;
       }
-    } catch {
+    } catch (err) {
+      btn.dataset.state = 'err';
       btn.textContent = '❌ Error de red — intenta de nuevo';
-      btn.style.background = 'linear-gradient(135deg,#eb5757,#c0392b)';
       btn.disabled = false;
     }
   });
 
-
-  window.addEventListener('scroll', () => {
-    const sections = document.querySelectorAll('section[id]');
-    let current = '';
-    sections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) current = s.id; });
-    document.querySelectorAll('.nav-links a').forEach(a => {
-      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--white)' : '';
-    });
-  });
+  $('#year').textContent = new Date().getFullYear();
+})();
 </script>
-
-<!-- THEME SWITCHER -->
-<div class="theme-switcher">
-  <div class="theme-panel">
-    <div class="theme-option" data-theme="dark">
-      <div class="theme-swatch swatch-dark"></div> Oscuro
-    </div>
-    <div class="theme-option" data-theme="light">
-      <div class="theme-swatch swatch-light"></div> Blanco
-    </div>
-    <div class="theme-option" data-theme="blue">
-      <div class="theme-swatch swatch-blue"></div> Azul
-    </div>
-    <div class="theme-option" data-theme="red">
-      <div class="theme-swatch swatch-red"></div> Rojo
-    </div>
-  </div>
-  <button class="theme-toggle-btn" title="Cambiar tema">🎨</button>
-</div>
-
-<script>
-  // ── THEME SWITCHER ──
-  const themes = [
-    { id: 'dark',  label: 'Oscuro' },
-    { id: 'light', label: 'Blanco' },
-    { id: 'blue',  label: 'Azul'   },
-    { id: 'red',   label: 'Rojo'   },
-  ];
-
-  function applyTheme(id) {
-    if (id === 'dark') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', id);
-    }
-    try { localStorage.setItem('synapz-theme', id); } catch(e){}
-    document.querySelectorAll('.theme-option').forEach(el => {
-      el.classList.toggle('active', el.dataset.theme === id);
-    });
-    const label = themes.find(t => t.id === id)?.label ?? '🎨';
-    document.querySelectorAll('.theme-toggle-btn').forEach(el => {
-      el.textContent = label[0];
-    });
-  }
-
-  const switcher = document.querySelector('.theme-switcher');
-  const panel    = switcher.querySelector('.theme-panel');
-  const mainBtn  = switcher.querySelector('.theme-toggle-btn');
-
-  mainBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    panel.classList.toggle('open');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!switcher.contains(e.target)) panel.classList.remove('open');
-  });
-
-  document.querySelectorAll('.theme-option').forEach(opt => {
-    opt.addEventListener('click', () => {
-      applyTheme(opt.dataset.theme);
-      panel.classList.remove('open');
-    });
-  });
-
-  // Load saved theme
-  let saved = 'dark';
-  try { saved = localStorage.getItem('synapz-theme') || 'dark'; } catch(e){}
-  applyTheme(saved);
-</script>
-
 </body>
 </html>
