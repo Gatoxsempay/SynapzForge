@@ -9,14 +9,14 @@
 <meta property="og:url" content="https://gatoxsempay.github.io/SynapzForge/">
 <meta property="og:title" content="SynapzForge — Bots de Discord a medida">
 <meta property="og:description" content="IA, moderación, economía, tickets, sorteos y hosteo 24/7. Pago único y entrega en 2 a 5 horas.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#09090b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%233d7bff'/%3E%3Cstop offset='1' stop-color='%235ce1e6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M18 4 8 18h6.5l-2 10L23 14h-6.5l1.5-10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
-  // El tema guardado se pone antes de pintar, para que no parpadee. Sin elección, blanco.
-  var t = 'light';
+  // El tema guardado se pone antes de pintar, para que no parpadee. Sin elección, oscuro.
+  var t = 'dark';
   try { t = localStorage.getItem('synapz-tema') || t; } catch (e) {}
   if (t !== 'dark') document.documentElement.setAttribute('data-theme', t);
   document.documentElement.classList.add('js');
@@ -1158,15 +1158,15 @@ svg { display: block; }
   const pad = (n) => String(n).padStart(2, '0');
   const root = document.documentElement;
 
-  /* ── Tema: blanco por defecto. Clave nueva porque la anterior guardaba «dark» en cada visita aunque nadie lo eligiera. ── */
+  /* ── Tema: oscuro por defecto. Clave nueva porque la anterior guardaba «dark» en cada visita aunque nadie lo eligiera. ── */
   const THEMES = ['dark', 'light', 'blue', 'red'];
   const themeBtn = $('#themeBtn'), themeMenu = $('#themeMenu');
   function applyTheme(id) {
-    if (!THEMES.includes(id)) id = 'light';
+    if (!THEMES.includes(id)) id = 'dark';
     if (id === 'dark') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', id);
     $$('[data-set]', themeMenu).forEach((b) => b.setAttribute('aria-checked', String(b.dataset.set === id)));
   }
-  let saved = 'light';
+  let saved = 'dark';
   try { saved = localStorage.getItem('synapz-tema') || saved; } catch (e) {}
   applyTheme(saved);
   const closeTheme = () => { themeMenu.classList.remove('open'); themeBtn.setAttribute('aria-expanded', 'false'); };
